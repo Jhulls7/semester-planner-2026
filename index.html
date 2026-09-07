@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260906-schedule-update" />
-    <script defer src="app.js?v=20260906-schedule-update"></script>
+    <link rel="stylesheet" href="styles.css?v=20260906-session-details" />
+    <script defer src="app.js?v=20260906-session-details"></script>
   </head>
   <body>
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -102,7 +102,7 @@
             </div>
 
             <div class="metric-grid fade-up" style="--delay: 210ms">
-              <article class="metric-card"><span class="metric-label">Cursos activos</span><strong>05</strong><span class="metric-note" id="metric-schedule-summary">17 h confirmadas · 8 h provisionales · 0 sin horario</span></article>
+              <article class="metric-card"><span class="metric-label">Cursos activos</span><strong>05</strong><span class="metric-note" id="metric-schedule-summary">17 h confirmadas · 6 h provisionales · 0 sin horario</span></article>
               <article class="metric-card"><span class="metric-label">Próxima ventana</span><strong>07 sep</strong><span class="metric-note">Exoneración de cursos</span></article>
               <article class="metric-card"><span class="metric-label">Tareas abiertas</span><strong id="metric-tasks">03</strong><span class="metric-note">Organizadas por prioridad</span></article>
               <article class="metric-card accent-metric"><span class="metric-label">Cierre de clases</span><strong>23 dic</strong><span class="metric-note">Publicación de notas el mismo día</span></article>
@@ -110,7 +110,7 @@
 
             <div class="section-header"><div><p class="eyebrow">Vista rápida</p><h2>Lo que merece tu atención</h2></div><button class="text-button" data-view-target="plan" type="button">Abrir plan completo <span>→</span></button></div>
             <div class="attention-grid">
-              <article class="attention-card pending-card"><div class="attention-icon amber">!</div><div><span class="card-tag">Pendiente de confirmar</span><h3>Bloques por cerrar</h3><p>IS-286 aún espera su laboratorio del viernes; también faltan docentes de algunos bloques.</p></div><button class="mini-arrow" data-view-target="horario" type="button" aria-label="Ver pendientes">↗</button></article>
+              <article class="attention-card pending-card"><div class="attention-icon amber">!</div><div><span class="card-tag">Pendiente de confirmar</span><h3>Docentes por cerrar</h3><p>Faltan docentes para el laboratorio de IS-386 y la práctica de IS-384; PS-182 sigue sin bloque estático.</p></div><button class="mini-arrow" data-view-target="horario" type="button" aria-label="Ver pendientes">↗</button></article>
               <article class="attention-card"><div class="attention-icon cyan">↗</div><div><span class="card-tag">Siguiente foco</span><h3>Subir criterios de evaluación</h3><p>El periodo oficial para sílabos y porcentajes termina el 04 de septiembre.</p></div><button class="mini-arrow" data-view-target="notas" type="button" aria-label="Ver calculadora de notas">↗</button></article>
               <article class="quote-card"><span class="quote-mark">“</span><p>Una semana visible es una semana que puedes decidir.</p><span class="quote-caption">— tu tablero de ruta</span></article>
             </div>
@@ -121,9 +121,9 @@
               <div><p class="eyebrow" id="schedule-week-label">Semana del 31 de agosto</p><h1>Horario <em>en contexto.</em></h1><p class="heading-copy">Los bloques con línea discontinua siguen sujetos a confirmación docente.</p></div>
               <div class="week-controls"><button class="icon-button" id="prev-week" type="button" aria-label="Semana anterior">←</button><button class="week-current" id="week-current" type="button">Esta semana</button><button class="icon-button" id="next-week" type="button" aria-label="Semana siguiente">→</button></div>
             </div>
-            <div class="legend-row"><span><i class="legend-dot confirmed"></i> Confirmado por tu registro</span><span><i class="legend-dot pending"></i> Falta confirmar</span><span class="schedule-total" id="schedule-total">17 h confirmadas · 8 h provisionales · 0 sin horario</span></div>
+            <div class="legend-row"><span><i class="legend-dot confirmed"></i> Confirmado por tu registro</span><span><i class="legend-dot pending"></i> Falta confirmar</span><span class="schedule-total" id="schedule-total">17 h confirmadas · 6 h provisionales · 0 sin horario</span></div>
             <div class="schedule-shell panel"><div class="schedule-scroll"><div class="calendar-grid" id="calendar-grid"></div></div></div>
-            <div class="schedule-notes"><article class="note-strip"><span class="note-icon">i</span><div><strong>Por confirmar</strong><p>IS-286: laboratorio del viernes · IS-386: docente de laboratorio · IS-384: docente de práctica · PS-182: práctica no estática.</p></div></article><button class="button button-secondary pressable" data-open-dialog="task-dialog" type="button">＋ Añadir recordatorio</button></div>
+            <div class="schedule-notes"><article class="note-strip"><span class="note-icon">i</span><div><strong>Por confirmar</strong><p>IS-386: docente de laboratorio · IS-384: docente de práctica · PS-182: práctica no estática.</p></div></article><button class="button button-secondary pressable" data-open-dialog="task-dialog" type="button">＋ Añadir recordatorio</button></div>
             <section class="conflict-panel panel" id="conflict-panel" hidden aria-live="polite"></section>
           </section>
 
@@ -164,16 +164,16 @@
       </div>
 
       <section id="course-summary-view" class="course-dialog-view">
-        <span class="eyebrow">Resumen de la asignatura</span>
+        <span class="eyebrow">Bloque seleccionado</span>
         <div class="course-meta-grid">
-          <div class="course-meta-item"><span>Docente</span><strong id="course-summary-teacher">Por confirmar</strong></div>
+          <div class="course-meta-item"><span>Docente del bloque</span><strong id="course-summary-teacher">Por confirmar</strong></div>
           <div class="course-meta-item"><span>Sección</span><strong id="course-summary-section">Por confirmar</strong></div>
-          <div class="course-meta-item"><span>Aula</span><strong id="course-summary-room">Por confirmar</strong></div>
-          <div class="course-meta-item"><span>Créditos</span><strong id="course-summary-credits">—</strong></div>
-          <div class="course-meta-item"><span>Carga semanal</span><strong id="course-summary-hours">—</strong></div>
-          <div class="course-meta-item"><span>Clasificación</span><strong id="course-summary-support">Sin clasificación</strong></div>
+          <div class="course-meta-item"><span>Aula / equipo</span><strong id="course-summary-room">Por confirmar</strong></div>
+          <div class="course-meta-item"><span>Tipo</span><strong id="course-summary-credits">—</strong></div>
+          <div class="course-meta-item"><span>Día</span><strong id="course-summary-hours">—</strong></div>
+          <div class="course-meta-item"><span>Horario</span><strong id="course-summary-support">Por definir</strong></div>
         </div>
-        <div class="course-schedule-heading"><span class="eyebrow">Horario general</span><span class="course-dialog-rule"></span></div>
+        <div class="course-schedule-heading"><span class="eyebrow">Datos del bloque seleccionado</span><span class="course-dialog-rule"></span></div>
         <ul class="course-schedule-list" id="course-summary-schedule"></ul>
         <p class="course-summary-status" id="course-summary-status"></p>
         <div class="course-dialog-actions"><button class="button button-primary pressable" id="course-detail-button" type="button">Ver información completa <span>→</span></button></div>

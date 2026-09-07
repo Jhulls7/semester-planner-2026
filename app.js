@@ -9,8 +9,8 @@
   const MIN_PASS_GRADE = 10.5;
 
   const COURSES = [
-    { id: 'is286', code: 'IS-286', name: 'Modelado y Análisis de Software', room: 'H-202', teacher: 'Por confirmar', section: 'A', credits: 4, color: '#22d3ee', hours: 6, source: '08deebed-2242-49ec-805a-dbcf2dccabb2.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
-    { id: 'is380', code: 'IS-380', name: 'Sistemas operativos', room: 'H-203', teacher: 'Por confirmar', section: 'A', credits: 4, color: '#a3e635', hours: 5, source: '08deebed-3c59-4468-8e5f-20c836c95d1a.pdf', provisional: false, weights: [{ name: '1er examen', weight: 25 }, { name: '2do examen', weight: 25 }, { name: 'Promedio de prácticas en el salón', weight: 20 }, { name: 'Proyecto final del curso', weight: 10 }, { name: 'Promedio de laboratorio', weight: 20 }] },
+    { id: 'is286', code: 'IS-286', name: 'Modelado y Análisis de Software', room: 'H-202', teacher: 'Por confirmar', section: 'A', credits: 4, color: '#22d3ee', hours: 4, source: '08deebed-2242-49ec-805a-dbcf2dccabb2.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
+    { id: 'is380', code: 'IS-380', name: 'Sistemas operativos', room: 'H-203', teacher: 'Jose Elías Yauri Vidalón', section: 'A', credits: 4, color: '#a3e635', hours: 5, source: '08deebed-3c59-4468-8e5f-20c836c95d1a.pdf', provisional: false, weights: [{ name: '1er examen', weight: 25 }, { name: '2do examen', weight: 25 }, { name: 'Promedio de prácticas en el salón', weight: 20 }, { name: 'Proyecto final del curso', weight: 10 }, { name: 'Promedio de laboratorio', weight: 20 }] },
     { id: 'is384', code: 'IS-384', name: 'Sistemas digitales y arquitectura de computadoras', room: 'H-203', teacher: 'Mg. Lezama CHRISTIAN LEZAMA CUELLAR', section: 'B', credits: 4, color: '#f59e0b', hours: 6, source: '08deebed-3e89-46d3-841a-1077815f914f.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
     { id: 'is386', code: 'IS-386', name: 'Innovación tecnológica, creatividad y emprendimiento', room: 'H-203', teacher: 'Dr. Manuel Lagos Barzola', section: 'B', credits: 3, color: '#fb7185', hours: 4, source: '08def703-15d4-43c6-8ac8-8625432715f3.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
     { id: 'ps182', code: 'PS-182', name: 'Psicología y desarrollo humano', room: 'H-206', teacher: 'Dra. Olga Hurtado Ambrocio', section: 'B', credits: 3, color: '#c084fc', hours: 4, source: 'Silabo_-_PS-182_-_Psicologia_y_desarrollo_Humano.pdf', provisional: false, weights: [{ name: 'Primer examen', weight: 33 }, { name: 'Segundo examen', weight: 33 }, { name: 'Trabajo grupal', weight: 34 }] }
@@ -18,18 +18,17 @@
 
   const SESSIONS = [
     { id: 'mon-is386', courseId: 'is386', day: 0, start: 7, end: 9, type: 'Teoría', status: 'confirmed', note: 'Horario indicado', teacher: 'Dr. Manuel Lagos Barzola' },
-    { id: 'mon-is380', courseId: 'is380', day: 0, start: 9, end: 10, type: 'Teoría', status: 'confirmed', note: 'Horario indicado' },
+    { id: 'mon-is380', courseId: 'is380', day: 0, start: 9, end: 10, type: 'Teoría', teacher: 'Jose Elías Yauri Vidalón', status: 'confirmed', note: 'Horario indicado' },
     { id: 'mon-is286-lab', courseId: 'is286', day: 0, start: 16, end: 18, type: 'Laboratorio', room: 'LAB 02', computer: 'PC-04', teacher: 'Juan Carlos Carreño Gamarra', status: 'confirmed', note: 'Horario indicado' },
     { id: 'tue-is286', courseId: 'is286', day: 1, start: 9, end: 11, type: 'Teoría', status: 'confirmed', note: 'Horario indicado' },
-    { id: 'tue-is380', courseId: 'is380', day: 1, start: 9, end: 11, type: 'Práctica', status: 'confirmed', note: 'Horario indicado' },
+    { id: 'tue-is380', courseId: 'is380', day: 1, start: 9, end: 11, type: 'Práctica', teacher: 'Jose Elías Yauri Vidalón', status: 'confirmed', note: 'Horario indicado' },
     { id: 'tue-ps182', courseId: 'ps182', day: 1, start: 14, end: 16, type: 'Teoría', status: 'confirmed', note: 'Horario indicado', teacher: 'Dra. Olga Hurtado Ambrocio' },
     { id: 'tue-is384', courseId: 'is384', day: 1, start: 16, end: 18, type: 'Teoría', status: 'confirmed', note: 'Horario indicado', teacher: 'Mg. Lezama CHRISTIAN LEZAMA CUELLAR' },
     { id: 'thu-is386-lab', courseId: 'is386', day: 3, start: 14, end: 16, type: 'Laboratorio', room: 'LAB 01', computer: 'PC-03', teacher: 'Doc. por definir', status: 'pending', note: 'Docente por definir' },
     { id: 'thu-is384-lab', courseId: 'is384', day: 3, start: 16, end: 18, type: 'Laboratorio', room: 'LAB 04', computer: 'PC-02', teacher: 'Fiorela Luque mendieta', status: 'confirmed', note: 'Horario indicado' },
     { id: 'thu-is380-lab', courseId: 'is380', day: 3, start: 18, end: 20, type: 'Laboratorio', room: 'LAB 02', computer: 'PC-04', teacher: 'Jose Elías Yauri Vidalón', status: 'confirmed', note: 'Horario indicado' },
-    { id: 'fri-is286', courseId: 'is286', day: 4, start: 9, end: 11, type: 'Laboratorio', status: 'pending', note: 'Aún esperando confirmación' },
     { id: 'fri-is384', courseId: 'is384', day: 4, start: 14, end: 16, type: 'Práctica', teacher: 'Doc. por definir', status: 'pending', note: 'Docente por definir' },
-    { id: 'fri-ps182', courseId: 'ps182', day: 4, start: 18, end: 20, type: 'Práctica', status: 'pending', note: 'Nada estático' }
+    { id: 'fri-ps182', courseId: 'ps182', day: 4, start: 18, end: 20, type: 'Práctica', teacher: 'Dra. Olga Hurtado Ambrocio', status: 'pending', note: 'Nada estático' }
   ];
   const UNSCHEDULED = [];
 
@@ -86,10 +85,12 @@
   let vaultKey = null;
   let selectedWeekStart = new Date(2026, 7, 31);
   let activeCourseId = null;
+  let activeSessionId = null;
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const courseById = (id) => COURSES.find((course) => course.id === id);
+  const sessionById = (id) => SESSIONS.find((session) => session.id === id);
   const courseName = (id) => courseById(id)?.code || (id === 'personal' ? 'Personal' : 'Sin curso');
   const sessionLocation = (course, session) => `${session.room || (session.type === 'Laboratorio' && session.status === 'pending' ? 'Aula por confirmar' : `Salón ${course.room}`)}${session.computer ? ` · ${session.computer}` : ''}`;
   const sessionTeacher = (course, session) => session.teacher || (session.type === 'Teoría' ? course.teacher : 'Por confirmar');
@@ -292,7 +293,7 @@
     const hasConflict = (session) => conflictPairs.some((pair) => pair.a.id === session.id || pair.b.id === session.id);
     const sessionMarkup = sessions.map((session) => {
       const course = courseById(session.courseId);
-      return `<article class="today-agenda-item ${hasConflict(session) ? 'is-conflict' : ''}" data-open-course="${course.id}" role="button" tabindex="0" aria-label="Abrir información de ${escapeHTML(course.code)}" style="--course-color:${course.color}"><div class="today-agenda-time">${formatTime(session.start)}<small>${formatTime(session.end)}</small></div><div class="today-agenda-copy"><span class="course-kicker">${course.code} · ${escapeHTML(course.name)}</span><strong>${escapeHTML(session.type)}</strong><span>${escapeHTML(sessionLocation(course, session))} · ${session.status === 'pending' ? 'Pendiente · ' : ''}${escapeHTML(session.note)}</span></div>${hasConflict(session) ? '<span class="conflict-tag">Cruce</span>' : ''}</article>`;
+      return `<article class="today-agenda-item ${hasConflict(session) ? 'is-conflict' : ''}" data-open-session="${session.id}" role="button" tabindex="0" aria-label="Abrir información de ${escapeHTML(course.code)} ${escapeHTML(session.type)}" style="--course-color:${course.color}"><div class="today-agenda-time">${formatTime(session.start)}<small>${formatTime(session.end)}</small></div><div class="today-agenda-copy"><span class="course-kicker">${course.code} · ${escapeHTML(course.name)}</span><strong>${escapeHTML(session.type)}</strong><span>${escapeHTML(sessionLocation(course, session))} · ${session.status === 'pending' ? 'Pendiente · ' : ''}${escapeHTML(session.note)}</span></div>${hasConflict(session) ? '<span class="conflict-tag">Cruce</span>' : ''}</article>`;
     }).join('');
     const taskMarkup = tasks.map((task) => `<article class="today-agenda-item agenda-task ${task.done ? 'is-done' : ''}"><div class="today-agenda-time">Tarea<small>${task.done ? 'Lista' : 'Hoy'}</small></div><div class="today-agenda-copy"><span class="course-kicker">${courseName(task.courseId)}</span><strong>${escapeHTML(task.title)}</strong><span>${task.reminder ? 'Recordatorio activo' : 'Sin recordatorio'}</span></div><span class="priority priority-${String(task.priority).toLowerCase()}">${escapeHTML(task.priority)}</span></article>`).join('');
     list.innerHTML = sessionMarkup || taskMarkup ? `${sessionMarkup}${taskMarkup}` : '<div class="today-agenda-empty"><strong>No hay cursos ni tareas para hoy.</strong><span>Tu agenda está despejada.</span></div>';
@@ -339,7 +340,7 @@
       const conflictLane = conflict ? overlapping.findIndex((other) => other.id === session.id) : 0;
       const event = document.createElement('article');
       event.className = `schedule-event ${session.status === 'pending' ? 'is-pending' : ''} ${conflict ? 'is-conflict' : ''}`;
-      event.dataset.openCourse = course.id;
+      event.dataset.openSession = session.id;
       event.setAttribute('role', 'button');
       event.tabIndex = 0;
       event.setAttribute('aria-label', `Abrir información de ${course.code}, ${session.type}, ${formatTime(session.start)} a ${formatTime(session.end)}`);
@@ -450,25 +451,22 @@
     timeline.innerHTML = ACADEMIC_DATES.map((item) => `<article class="timeline-item ${item.featured ? 'is-featured' : ''}"><div class="timeline-date ${item.tone}">${escapeHTML(item.date)}</div><div class="timeline-pin ${item.tone}"></div><div class="timeline-copy"><div class="timeline-title"><h3>${escapeHTML(item.label)}</h3>${item.fromChat ? '<span class="chat-source">Desde chat</span>' : ''}</div><p>${escapeHTML(item.detail)}</p></div></article>`).join('');
   }
 
-  function renderCourseSummary(course) {
+  function renderCourseSummary(course, session) {
     const dialog = $('#course-dialog');
-    const sessions = SESSIONS.filter((session) => session.courseId === course.id).sort((a, b) => a.day - b.day || a.start - b.start);
-    const unscheduled = UNSCHEDULED.filter((session) => session.courseId === course.id);
+    const selectedSession = session || sessionById(activeSessionId) || SESSIONS.find((item) => item.courseId === course.id);
     const dayNames = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
     if (dialog) dialog.style.setProperty('--course-color', course.color);
     $('#course-dialog-code').textContent = course.code;
     $('#course-dialog-title').textContent = course.name;
-    $('#course-dialog-subtitle').textContent = course.provisional ? 'Información general · ponderación pendiente de confirmar' : 'Información general · datos del sílabo registrado';
-    $('#course-summary-teacher').textContent = course.teacher || 'Por confirmar';
+    $('#course-dialog-subtitle').textContent = selectedSession ? `${dayNames[selectedSession.day]} · ${selectedSession.type} · ${formatTime(selectedSession.start)}–${formatTime(selectedSession.end)}` : 'Bloque sin horario definido';
+    $('#course-summary-teacher').textContent = selectedSession ? sessionTeacher(course, selectedSession) : 'Por confirmar';
     $('#course-summary-section').textContent = course.section || 'Por confirmar';
-    $('#course-summary-room').textContent = `Salón ${course.room}`;
-    $('#course-summary-credits').textContent = `${course.credits ?? '—'} créditos`;
-    $('#course-summary-hours').textContent = `${course.hours ?? '—'} h semanales`;
-    $('#course-summary-support').textContent = state.courseSupport?.[course.id] || 'Sin clasificación';
-    const scheduleRows = sessions.map((session) => `<li class="course-schedule-row"><span class="course-schedule-time">${dayNames[session.day]}<strong>${formatTime(session.start)}–${formatTime(session.end)}</strong></span><span class="course-schedule-copy"><strong>${escapeHTML(session.type)}</strong><span>${escapeHTML(sessionLocation(course, session))} · ${session.status === 'pending' ? 'Pendiente · ' : ''}${escapeHTML(session.note)}</span><span>Docente: ${escapeHTML(sessionTeacher(course, session))}</span></span></li>`).join('');
-    const unscheduledRows = unscheduled.map((session) => `<li class="course-schedule-row is-pending"><span class="course-schedule-time">Pendiente<strong>Por definir</strong></span><span class="course-schedule-copy"><strong>${escapeHTML(session.type)}</strong><span>${escapeHTML(session.note)} · aula por confirmar</span><span>Docente: ${escapeHTML(sessionTeacher(course, session))}</span></span></li>`).join('');
-    $('#course-summary-schedule').innerHTML = `${scheduleRows}${unscheduledRows}` || '<li class="course-schedule-row"><span class="course-schedule-copy"><strong>Sin horario registrado</strong></span></li>';
-    $('#course-summary-status').textContent = course.provisional ? 'Este curso conserva los criterios del sílabo como pendientes hasta que se confirme la ponderación oficial.' : 'Los datos de evaluación se pueden ajustar según el sílabo que utilices.';
+    $('#course-summary-room').textContent = selectedSession ? sessionLocation(course, selectedSession) : 'Aula por confirmar';
+    $('#course-summary-credits').textContent = selectedSession?.type || '—';
+    $('#course-summary-hours').textContent = selectedSession ? dayNames[selectedSession.day] : 'Por definir';
+    $('#course-summary-support').textContent = selectedSession ? `${formatTime(selectedSession.start)}–${formatTime(selectedSession.end)}` : 'Por definir';
+    $('#course-summary-schedule').innerHTML = selectedSession ? `<li class="course-schedule-row ${selectedSession.status === 'pending' ? 'is-pending' : ''}"><span class="course-schedule-time">Bloque seleccionado<strong>${dayNames[selectedSession.day]}</strong></span><span class="course-schedule-copy"><strong>${escapeHTML(selectedSession.type)}</strong><span>${escapeHTML(sessionLocation(course, selectedSession))} · ${selectedSession.status === 'pending' ? 'Pendiente · ' : ''}${escapeHTML(selectedSession.note)}</span><span>Docente: ${escapeHTML(sessionTeacher(course, selectedSession))}</span></span></li>` : '<li class="course-schedule-row"><span class="course-schedule-copy"><strong>Sin horario registrado</strong></span></li>';
+    $('#course-summary-status').textContent = 'Este resumen corresponde únicamente al bloque seleccionado. Abre la información completa para revisar la asignatura y sus ponderaciones.';
   }
 
   function updateCourseWeightsTotal() {
@@ -520,12 +518,14 @@
     $('#course-detail-view').hidden = view !== 'detail';
   }
 
-  function openCourseDialog(courseId, view = 'summary') {
-    const course = courseById(courseId);
+  function openSessionDialog(sessionId, view = 'summary') {
+    const session = sessionById(sessionId);
+    const course = courseById(session?.courseId);
     const dialog = $('#course-dialog');
     if (!course || !dialog?.showModal) return;
-    activeCourseId = courseId;
-    renderCourseSummary(course);
+    activeCourseId = course.id;
+    activeSessionId = session.id;
+    renderCourseSummary(course, session);
     renderCourseDetail(course);
     setCourseDialogView(view);
     dialog.showModal();
@@ -547,7 +547,7 @@
     if (support) state.courseSupport[course.id] = support; else delete state.courseSupport[course.id];
     await saveVault();
     renderGrades();
-    renderCourseSummary(course);
+    renderCourseSummary(course, sessionById(activeSessionId));
     renderCourseDetail(course);
     $('#course-weights-status').textContent = 'Guardado';
   }
@@ -604,13 +604,14 @@
     $('#main-nav').addEventListener('click', (event) => { const target = event.target.closest('[data-view]'); if (target) showView(target.dataset.view); });
     document.addEventListener('click', (event) => {
       const target = event.target.closest('[data-view-target]'); if (target) showView(target.dataset.viewTarget);
-      const courseTarget = event.target.closest('[data-open-course]'); if (courseTarget) openCourseDialog(courseTarget.dataset.openCourse);
+      const sessionTarget = event.target.closest('[data-open-session]'); if (sessionTarget) openSessionDialog(sessionTarget.dataset.openSession);
       const dialogTarget = event.target.closest('[data-open-dialog]'); if (dialogTarget) openDialog(dialogTarget.dataset.openDialog);
     });
     document.addEventListener('keydown', (event) => {
-      if ((event.key === 'Enter' || event.key === ' ') && event.target.closest('[data-open-course]')) {
+      const sessionTarget = event.target.closest('[data-open-session]');
+      if ((event.key === 'Enter' || event.key === ' ') && sessionTarget) {
         event.preventDefault();
-        openCourseDialog(event.target.closest('[data-open-course]').dataset.openCourse);
+        openSessionDialog(sessionTarget.dataset.openSession);
       }
     });
     $('#quick-add').addEventListener('click', () => openDialog('task-dialog'));
