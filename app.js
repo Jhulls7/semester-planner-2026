@@ -9,25 +9,29 @@
   const MIN_PASS_GRADE = 10.5;
 
   const COURSES = [
-    { id: 'is286', code: 'IS-286', name: 'Modelado y Análisis de Software', room: 'H-202', teacher: 'Por confirmar', section: 'Por confirmar', credits: 4, color: '#22d3ee', hours: 6, source: '08deebed-2242-49ec-805a-dbcf2dccabb2.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
-    { id: 'is380', code: 'IS-380', name: 'Sistemas operativos', room: 'H-203', teacher: 'Por confirmar', section: 'Por confirmar', credits: 4, color: '#a3e635', hours: 5, source: '08deebed-3c59-4468-8e5f-20c836c95d1a.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
-    { id: 'is384', code: 'IS-384', name: 'Sistemas digitales y arquitectura de computadoras', room: 'H-203', teacher: 'Por confirmar', section: 'Por confirmar', credits: 4, color: '#f59e0b', hours: 6, source: '08deebed-3e89-46d3-841a-1077815f914f.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
-    { id: 'is386', code: 'IS-386', name: 'Innovación tecnológica, creatividad y emprendimiento', room: 'H-203', teacher: 'Por confirmar', section: 'Por confirmar', credits: 3, color: '#fb7185', hours: 4, source: '08def703-15d4-43c6-8ac8-8625432715f3.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
-    { id: 'ps182', code: 'PS-182', name: 'Psicología y desarrollo humano', room: 'H-206', teacher: 'Por confirmar', section: 'Por confirmar', credits: 3, color: '#c084fc', hours: 4, source: 'Silabo_-_PS-182_-_Psicologia_y_desarrollo_Humano.pdf', provisional: false, weights: [{ name: 'Primer examen', weight: 33 }, { name: 'Segundo examen', weight: 33 }, { name: 'Trabajo grupal', weight: 34 }] }
+    { id: 'is286', code: 'IS-286', name: 'Modelado y Análisis de Software', room: 'H-202', teacher: 'Por confirmar', section: 'A', credits: 4, color: '#22d3ee', hours: 6, source: '08deebed-2242-49ec-805a-dbcf2dccabb2.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
+    { id: 'is380', code: 'IS-380', name: 'Sistemas operativos', room: 'H-203', teacher: 'Por confirmar', section: 'A', credits: 4, color: '#a3e635', hours: 5, source: '08deebed-3c59-4468-8e5f-20c836c95d1a.pdf', provisional: false, weights: [{ name: '1er examen', weight: 25 }, { name: '2do examen', weight: 25 }, { name: 'Promedio de prácticas en el salón', weight: 20 }, { name: 'Proyecto final del curso', weight: 10 }, { name: 'Promedio de laboratorio', weight: 20 }] },
+    { id: 'is384', code: 'IS-384', name: 'Sistemas digitales y arquitectura de computadoras', room: 'H-203', teacher: 'Mg. Lezama CHRISTIAN LEZAMA CUELLAR', section: 'B', credits: 4, color: '#f59e0b', hours: 6, source: '08deebed-3e89-46d3-841a-1077815f914f.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
+    { id: 'is386', code: 'IS-386', name: 'Innovación tecnológica, creatividad y emprendimiento', room: 'H-203', teacher: 'Dr. Manuel Lagos Barzola', section: 'B', credits: 3, color: '#fb7185', hours: 4, source: '08def703-15d4-43c6-8ac8-8625432715f3.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
+    { id: 'ps182', code: 'PS-182', name: 'Psicología y desarrollo humano', room: 'H-206', teacher: 'Dra. Olga Hurtado Ambrocio', section: 'B', credits: 3, color: '#c084fc', hours: 4, source: 'Silabo_-_PS-182_-_Psicologia_y_desarrollo_Humano.pdf', provisional: false, weights: [{ name: 'Primer examen', weight: 33 }, { name: 'Segundo examen', weight: 33 }, { name: 'Trabajo grupal', weight: 34 }] }
   ];
 
   const SESSIONS = [
-    { id: 'mon-is386', courseId: 'is386', day: 0, start: 7, end: 9, type: 'Teoría', status: 'confirmed', note: 'Horario indicado' },
+    { id: 'mon-is386', courseId: 'is386', day: 0, start: 7, end: 9, type: 'Teoría', status: 'confirmed', note: 'Horario indicado', teacher: 'Dr. Manuel Lagos Barzola' },
     { id: 'mon-is380', courseId: 'is380', day: 0, start: 9, end: 10, type: 'Teoría', status: 'confirmed', note: 'Horario indicado' },
+    { id: 'mon-is286-lab', courseId: 'is286', day: 0, start: 16, end: 18, type: 'Laboratorio', room: 'LAB 02', computer: 'PC-04', teacher: 'Juan Carlos Carreño Gamarra', status: 'confirmed', note: 'Horario indicado' },
     { id: 'tue-is286', courseId: 'is286', day: 1, start: 9, end: 11, type: 'Teoría', status: 'confirmed', note: 'Horario indicado' },
-    { id: 'tue-is380', courseId: 'is380', day: 1, start: 9, end: 11, type: 'Teoría', status: 'confirmed', note: 'Horario indicado' },
-    { id: 'tue-ps182', courseId: 'ps182', day: 1, start: 14, end: 16, type: 'Teoría', status: 'confirmed', note: 'Horario indicado' },
-    { id: 'tue-is384', courseId: 'is384', day: 1, start: 16, end: 18, type: 'Teoría', status: 'confirmed', note: 'Horario indicado' },
+    { id: 'tue-is380', courseId: 'is380', day: 1, start: 9, end: 11, type: 'Práctica', status: 'confirmed', note: 'Horario indicado' },
+    { id: 'tue-ps182', courseId: 'ps182', day: 1, start: 14, end: 16, type: 'Teoría', status: 'confirmed', note: 'Horario indicado', teacher: 'Dra. Olga Hurtado Ambrocio' },
+    { id: 'tue-is384', courseId: 'is384', day: 1, start: 16, end: 18, type: 'Teoría', status: 'confirmed', note: 'Horario indicado', teacher: 'Mg. Lezama CHRISTIAN LEZAMA CUELLAR' },
+    { id: 'thu-is386-lab', courseId: 'is386', day: 3, start: 14, end: 16, type: 'Laboratorio', room: 'LAB 01', computer: 'PC-03', teacher: 'Doc. por definir', status: 'pending', note: 'Docente por definir' },
+    { id: 'thu-is384-lab', courseId: 'is384', day: 3, start: 16, end: 18, type: 'Laboratorio', room: 'LAB 04', computer: 'PC-02', teacher: 'Fiorela Luque mendieta', status: 'confirmed', note: 'Horario indicado' },
+    { id: 'thu-is380-lab', courseId: 'is380', day: 3, start: 18, end: 20, type: 'Laboratorio', room: 'LAB 02', computer: 'PC-04', teacher: 'Jose Elías Yauri Vidalón', status: 'confirmed', note: 'Horario indicado' },
     { id: 'fri-is286', courseId: 'is286', day: 4, start: 9, end: 11, type: 'Laboratorio', status: 'pending', note: 'Aún esperando confirmación' },
-    { id: 'fri-is384', courseId: 'is384', day: 4, start: 14, end: 16, type: 'Práctica', status: 'pending', note: 'Laboratorio por definir' },
+    { id: 'fri-is384', courseId: 'is384', day: 4, start: 14, end: 16, type: 'Práctica', teacher: 'Doc. por definir', status: 'pending', note: 'Docente por definir' },
     { id: 'fri-ps182', courseId: 'ps182', day: 4, start: 18, end: 20, type: 'Práctica', status: 'pending', note: 'Nada estático' }
   ];
-  const UNSCHEDULED = [{ courseId: 'is380', type: 'Práctica', note: 'Día y hora por definir' }];
+  const UNSCHEDULED = [];
 
   const ACADEMIC_DATES = [
     { date: '03–05 ago', label: 'Publicación de horarios proyectados', detail: 'Horarios teóricos y prácticos proyectados por las Escuelas Profesionales.', tone: 'muted' },
@@ -87,6 +91,8 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const courseById = (id) => COURSES.find((course) => course.id === id);
   const courseName = (id) => courseById(id)?.code || (id === 'personal' ? 'Personal' : 'Sin curso');
+  const sessionLocation = (course, session) => `${session.room || (session.type === 'Laboratorio' && session.status === 'pending' ? 'Aula por confirmar' : `Salón ${course.room}`)}${session.computer ? ` · ${session.computer}` : ''}`;
+  const sessionTeacher = (course, session) => session.teacher || (session.type === 'Teoría' ? course.teacher : 'Por confirmar');
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
   const uid = (prefix) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
@@ -286,7 +292,7 @@
     const hasConflict = (session) => conflictPairs.some((pair) => pair.a.id === session.id || pair.b.id === session.id);
     const sessionMarkup = sessions.map((session) => {
       const course = courseById(session.courseId);
-      return `<article class="today-agenda-item ${hasConflict(session) ? 'is-conflict' : ''}" data-open-course="${course.id}" role="button" tabindex="0" aria-label="Abrir información de ${escapeHTML(course.code)}" style="--course-color:${course.color}"><div class="today-agenda-time">${formatTime(session.start)}<small>${formatTime(session.end)}</small></div><div class="today-agenda-copy"><span class="course-kicker">${course.code} · ${escapeHTML(course.name)}</span><strong>${escapeHTML(session.type)}</strong><span>Salón ${escapeHTML(course.room)} · ${session.status === 'pending' ? 'Pendiente · ' : ''}${escapeHTML(session.note)}</span></div>${hasConflict(session) ? '<span class="conflict-tag">Cruce</span>' : ''}</article>`;
+      return `<article class="today-agenda-item ${hasConflict(session) ? 'is-conflict' : ''}" data-open-course="${course.id}" role="button" tabindex="0" aria-label="Abrir información de ${escapeHTML(course.code)}" style="--course-color:${course.color}"><div class="today-agenda-time">${formatTime(session.start)}<small>${formatTime(session.end)}</small></div><div class="today-agenda-copy"><span class="course-kicker">${course.code} · ${escapeHTML(course.name)}</span><strong>${escapeHTML(session.type)}</strong><span>${escapeHTML(sessionLocation(course, session))} · ${session.status === 'pending' ? 'Pendiente · ' : ''}${escapeHTML(session.note)}</span></div>${hasConflict(session) ? '<span class="conflict-tag">Cruce</span>' : ''}</article>`;
     }).join('');
     const taskMarkup = tasks.map((task) => `<article class="today-agenda-item agenda-task ${task.done ? 'is-done' : ''}"><div class="today-agenda-time">Tarea<small>${task.done ? 'Lista' : 'Hoy'}</small></div><div class="today-agenda-copy"><span class="course-kicker">${courseName(task.courseId)}</span><strong>${escapeHTML(task.title)}</strong><span>${task.reminder ? 'Recordatorio activo' : 'Sin recordatorio'}</span></div><span class="priority priority-${String(task.priority).toLowerCase()}">${escapeHTML(task.priority)}</span></article>`).join('');
     list.innerHTML = sessionMarkup || taskMarkup ? `${sessionMarkup}${taskMarkup}` : '<div class="today-agenda-empty"><strong>No hay cursos ni tareas para hoy.</strong><span>Tu agenda está despejada.</span></div>';
@@ -344,7 +350,7 @@
         event.style.width = `calc((100% - 16px) / ${overlapping.length})`;
         event.style.transform = `translateX(calc(${conflictLane} * (100% + 6px)))`;
       }
-      event.innerHTML = `<div class="event-stripe"></div><div class="event-code">${course.code} ${conflict ? '<span class="conflict-tag">Cruce</span>' : ''}</div><strong>${escapeHTML(session.type)}</strong><span class="event-time">${formatTime(session.start)} – ${formatTime(session.end)}</span><span class="event-room">Salón ${escapeHTML(course.room)}</span><span class="event-status">${session.status === 'pending' ? 'Pendiente · ' : ''}${escapeHTML(session.note)}</span>`;
+      event.innerHTML = `<div class="event-stripe"></div><div class="event-code">${course.code} ${conflict ? '<span class="conflict-tag">Cruce</span>' : ''}</div><strong>${escapeHTML(session.type)}</strong><span class="event-time">${formatTime(session.start)} – ${formatTime(session.end)}</span><span class="event-room">${escapeHTML(sessionLocation(course, session))}</span><span class="event-status">${session.status === 'pending' ? 'Pendiente · ' : ''}${escapeHTML(session.note)}</span>`;
       grid.append(event);
     });
     const confirmedHours = SESSIONS.filter((session) => session.status === 'confirmed').reduce((sum, session) => sum + session.end - session.start, 0);
@@ -459,7 +465,9 @@
     $('#course-summary-credits').textContent = `${course.credits ?? '—'} créditos`;
     $('#course-summary-hours').textContent = `${course.hours ?? '—'} h semanales`;
     $('#course-summary-support').textContent = state.courseSupport?.[course.id] || 'Sin clasificación';
-    $('#course-summary-schedule').innerHTML = `${sessions.map((session) => `<li class="course-schedule-row"><span class="course-schedule-time">${dayNames[session.day]}<strong>${formatTime(session.start)}–${formatTime(session.end)}</strong></span><span class="course-schedule-copy"><strong>${escapeHTML(session.type)}</strong><span>Salón ${escapeHTML(course.room)} · ${session.status === 'pending' ? 'Pendiente · ' : ''}${escapeHTML(session.note)}</span></span></li>`).join('')}${unscheduled.map((session) => `<li class="course-schedule-row is-pending"><span class="course-schedule-time">Pendiente<strong>Por definir</strong></span><span class="course-schedule-copy"><strong>${escapeHTML(session.type)}</strong><span>${escapeHTML(session.note)} · aula por confirmar</span></span></li>`).join('')}` || '<li class="course-schedule-row"><span class="course-schedule-copy"><strong>Sin horario registrado</strong></span></li>';
+    const scheduleRows = sessions.map((session) => `<li class="course-schedule-row"><span class="course-schedule-time">${dayNames[session.day]}<strong>${formatTime(session.start)}–${formatTime(session.end)}</strong></span><span class="course-schedule-copy"><strong>${escapeHTML(session.type)}</strong><span>${escapeHTML(sessionLocation(course, session))} · ${session.status === 'pending' ? 'Pendiente · ' : ''}${escapeHTML(session.note)}</span><span>Docente: ${escapeHTML(sessionTeacher(course, session))}</span></span></li>`).join('');
+    const unscheduledRows = unscheduled.map((session) => `<li class="course-schedule-row is-pending"><span class="course-schedule-time">Pendiente<strong>Por definir</strong></span><span class="course-schedule-copy"><strong>${escapeHTML(session.type)}</strong><span>${escapeHTML(session.note)} · aula por confirmar</span><span>Docente: ${escapeHTML(sessionTeacher(course, session))}</span></span></li>`).join('');
+    $('#course-summary-schedule').innerHTML = `${scheduleRows}${unscheduledRows}` || '<li class="course-schedule-row"><span class="course-schedule-copy"><strong>Sin horario registrado</strong></span></li>';
     $('#course-summary-status').textContent = course.provisional ? 'Este curso conserva los criterios del sílabo como pendientes hasta que se confirme la ponderación oficial.' : 'Los datos de evaluación se pueden ajustar según el sílabo que utilices.';
   }
 
