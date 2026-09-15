@@ -24,14 +24,14 @@
     { id: 'tue-is380', courseId: 'is380', day: 1, start: 9, end: 11, type: 'Práctica', teacher: 'Jose Elías Yauri Vidalón', status: 'confirmed', note: 'Horario indicado' },
     { id: 'tue-ps182', courseId: 'ps182', day: 1, start: 14, end: 16, type: 'Teoría', status: 'confirmed', note: 'Horario indicado', teacher: 'Dra. Olga Hurtado Ambrocio' },
     { id: 'tue-is384', courseId: 'is384', day: 1, start: 16, end: 18, type: 'Teoría', status: 'confirmed', note: 'Horario indicado', teacher: 'Mg. Lezama CHRISTIAN LEZAMA CUELLAR' },
-    { id: 'thu-is384-practice', courseId: 'is384', day: 3, start: 14, end: 16, type: 'Práctica', teacher: 'Fiorella Luque', status: 'confirmed', note: 'Horario indicado' },
-    { id: 'thu-is384-lab', courseId: 'is384', day: 3, start: 16, end: 18, type: 'Laboratorio', room: 'LAB 04', computer: 'PC-02', teacher: 'Fiorela Luque mendieta', status: 'confirmed', note: 'Horario indicado' },
+    { id: 'thu-is384-practice', courseId: 'is384', day: 3, start: 14, end: 16, type: 'Práctica', teacher: 'Fiorella Luque Mendieta', status: 'confirmed', note: 'Horario indicado' },
+    { id: 'thu-is384-lab', courseId: 'is384', day: 3, start: 16, end: 18, type: 'Laboratorio', room: 'LAB 04', computer: 'PC-02', teacher: 'Fiorella Luque Mendieta', status: 'confirmed', note: 'Horario indicado' },
     { id: 'thu-is380-lab', courseId: 'is380', day: 3, start: 18, end: 20, type: 'Laboratorio', room: 'LAB 02', computer: 'PC-04', teacher: 'Jose Elías Yauri Vidalón', status: 'confirmed', note: 'Horario indicado' },
-    { id: 'fri-is286-practice', courseId: 'is286', day: 4, start: 9, end: 11, type: 'Práctica', teacher: 'Por confirmar', status: 'pending', note: 'Docente por definir' },
-    { id: 'fri-is386-lab', courseId: 'is386', day: 4, start: 16, end: 18, type: 'Laboratorio', room: 'LAB 01', computer: 'PC-03', teacher: 'Doc. por definir', status: 'pending', note: 'Docente por definir' },
-    { id: 'fri-ps182', courseId: 'ps182', day: 4, start: 18, end: 20, type: 'Práctica', teacher: 'Dra. Olga Hurtado Ambrocio', status: 'pending', note: 'Nada estático' }
+    { id: 'fri-is286-practice', courseId: 'is286', day: 4, start: 9, end: 11, type: 'Práctica', teacher: 'Pendiente', teacherPending: true, status: 'confirmed', note: 'Docente pendiente' },
+    { id: 'fri-is386-lab', courseId: 'is386', day: 4, start: 16, end: 18, type: 'Laboratorio', room: 'H-212', computer: 'PC-03', teacher: 'Pendiente', teacherPending: true, status: 'confirmed', note: 'Docente pendiente' },
+    { id: 'fri-ps182', courseId: 'ps182', day: 4, start: 18, end: 20, type: 'Práctica', teacher: 'Dra. Olga Hurtado Ambrocio', status: 'confirmed', note: 'Horario indicado' }
   ];
-  const UNSCHEDULED = [{ courseId: 'is386', type: 'Práctica', note: 'Horario por verificar' }];
+  const UNSCHEDULED = [];
 
   const ACADEMIC_DATES = [
     { date: '03–05 ago', label: 'Publicación de horarios proyectados', detail: 'Horarios teóricos y prácticos proyectados por las Escuelas Profesionales.', tone: 'muted' },
@@ -359,7 +359,8 @@
     const pendingHours = SESSIONS.filter((session) => session.status === 'pending').reduce((sum, session) => sum + session.end - session.start, 0);
     $('#schedule-total').textContent = `${confirmedHours} h confirmadas · ${pendingHours} h provisionales · ${UNSCHEDULED.length} sin horario`;
     $('#metric-schedule-summary').textContent = `${confirmedHours} h confirmadas · ${pendingHours} h provisionales · ${UNSCHEDULED.length} sin horario`;
-    $('#pending-blocks-count').textContent = `${SESSIONS.filter((session) => session.status === 'pending').length + UNSCHEDULED.length} bloques`;
+    const pendingTeachers = SESSIONS.filter((session) => session.teacherPending).length;
+    $('#pending-blocks-count').textContent = `${pendingTeachers} docente${pendingTeachers === 1 ? '' : 's'}`;
     $('#week-current').textContent = `${formatWeekDate(days[0])} — ${formatWeekDate(days[6])}`;
     $('#schedule-week-label').textContent = `Semana del ${formatLongDate(days[0])}`;
     renderConflictPanel();
