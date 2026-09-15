@@ -9,7 +9,7 @@
   const MIN_PASS_GRADE = 10.5;
 
   const COURSES = [
-    { id: 'is286', code: 'IS-286', name: 'Modelado y Análisis de Software', room: 'H-202', teacher: 'Por confirmar', section: 'A', credits: 4, color: '#22d3ee', hours: 4, source: '08deebed-2242-49ec-805a-dbcf2dccabb2.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
+    { id: 'is286', code: 'IS-286', name: 'Modelado y Análisis de Software', room: 'H-202', teacher: 'Por confirmar', section: 'A', credits: 4, color: '#22d3ee', hours: 6, source: '08deebed-2242-49ec-805a-dbcf2dccabb2.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
     { id: 'is380', code: 'IS-380', name: 'Sistemas operativos', room: 'H-203', teacher: 'Jose Elías Yauri Vidalón', section: 'A', credits: 4, color: '#a3e635', hours: 5, source: '08deebed-3c59-4468-8e5f-20c836c95d1a.pdf', provisional: false, weights: [{ name: '1er examen', weight: 25 }, { name: '2do examen', weight: 25 }, { name: 'Promedio de prácticas en el salón', weight: 20 }, { name: 'Proyecto final del curso', weight: 10 }, { name: 'Promedio de laboratorio', weight: 20 }] },
     { id: 'is384', code: 'IS-384', name: 'Sistemas digitales y arquitectura de computadoras', room: 'H-203', teacher: 'Mg. Lezama CHRISTIAN LEZAMA CUELLAR', section: 'B', credits: 4, color: '#f59e0b', hours: 6, source: '08deebed-3e89-46d3-841a-1077815f914f.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
     { id: 'is386', code: 'IS-386', name: 'Innovación tecnológica, creatividad y emprendimiento', room: 'H-203', teacher: 'Dr. Manuel Lagos Barzola', section: 'B', credits: 3, color: '#fb7185', hours: 4, source: '08def703-15d4-43c6-8ac8-8625432715f3.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
@@ -24,13 +24,14 @@
     { id: 'tue-is380', courseId: 'is380', day: 1, start: 9, end: 11, type: 'Práctica', teacher: 'Jose Elías Yauri Vidalón', status: 'confirmed', note: 'Horario indicado' },
     { id: 'tue-ps182', courseId: 'ps182', day: 1, start: 14, end: 16, type: 'Teoría', status: 'confirmed', note: 'Horario indicado', teacher: 'Dra. Olga Hurtado Ambrocio' },
     { id: 'tue-is384', courseId: 'is384', day: 1, start: 16, end: 18, type: 'Teoría', status: 'confirmed', note: 'Horario indicado', teacher: 'Mg. Lezama CHRISTIAN LEZAMA CUELLAR' },
-    { id: 'thu-is386-lab', courseId: 'is386', day: 3, start: 14, end: 16, type: 'Laboratorio', room: 'LAB 01', computer: 'PC-03', teacher: 'Doc. por definir', status: 'pending', note: 'Docente por definir' },
+    { id: 'thu-is384-practice', courseId: 'is384', day: 3, start: 14, end: 16, type: 'Práctica', teacher: 'Fiorella Luque', status: 'confirmed', note: 'Horario indicado' },
     { id: 'thu-is384-lab', courseId: 'is384', day: 3, start: 16, end: 18, type: 'Laboratorio', room: 'LAB 04', computer: 'PC-02', teacher: 'Fiorela Luque mendieta', status: 'confirmed', note: 'Horario indicado' },
     { id: 'thu-is380-lab', courseId: 'is380', day: 3, start: 18, end: 20, type: 'Laboratorio', room: 'LAB 02', computer: 'PC-04', teacher: 'Jose Elías Yauri Vidalón', status: 'confirmed', note: 'Horario indicado' },
-    { id: 'fri-is384', courseId: 'is384', day: 4, start: 14, end: 16, type: 'Práctica', teacher: 'Doc. por definir', status: 'pending', note: 'Docente por definir' },
+    { id: 'fri-is286-practice', courseId: 'is286', day: 4, start: 9, end: 11, type: 'Práctica', teacher: 'Por confirmar', status: 'pending', note: 'Docente por definir' },
+    { id: 'fri-is386-lab', courseId: 'is386', day: 4, start: 16, end: 18, type: 'Laboratorio', room: 'LAB 01', computer: 'PC-03', teacher: 'Doc. por definir', status: 'pending', note: 'Docente por definir' },
     { id: 'fri-ps182', courseId: 'ps182', day: 4, start: 18, end: 20, type: 'Práctica', teacher: 'Dra. Olga Hurtado Ambrocio', status: 'pending', note: 'Nada estático' }
   ];
-  const UNSCHEDULED = [];
+  const UNSCHEDULED = [{ courseId: 'is386', type: 'Práctica', note: 'Horario por verificar' }];
 
   const ACADEMIC_DATES = [
     { date: '03–05 ago', label: 'Publicación de horarios proyectados', detail: 'Horarios teóricos y prácticos proyectados por las Escuelas Profesionales.', tone: 'muted' },
