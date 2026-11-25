@@ -201,6 +201,26 @@ h2 { letter-spacing: -0.025em; line-height: 1.12; }
 .quote-card p { max-width: 18ch; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; line-height: 1.25; }
 .quote-caption { display: block; margin-top: 15px; color: var(--text-dim); font-size: .7rem; }
 
+.semester-command-grid { display: grid; grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr); gap: 18px; }
+.semester-status-card, .countdown-panel { min-height: 252px; padding: clamp(22px, 3vw, 30px); }
+.semester-status-card { display: flex; flex-direction: column; border-color: rgba(34, 211, 238, .3); background: radial-gradient(circle at 8% 12%, rgba(34, 211, 238, .14), transparent 15rem), linear-gradient(145deg, rgba(19, 43, 61, .92), rgba(14, 26, 48, .88)); }
+.semester-week-number { display: block; margin-top: 30px; color: var(--text); font-family: 'Space Grotesk', 'Arial Narrow', sans-serif; font-size: clamp(2rem, 4vw, 3.35rem); letter-spacing: -.075em; line-height: .96; }
+.semester-status-card p { max-width: 36ch; margin-top: 15px; color: var(--text-soft); font-size: .82rem; line-height: 1.5; }
+.semester-progress-track { height: 9px; margin-top: auto; overflow: hidden; border-radius: 999px; background: rgba(162, 184, 211, .12); }
+.semester-progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), #67e8f9); box-shadow: 0 0 18px rgba(34, 211, 238, .35); transition: width 500ms cubic-bezier(.22, 1, .36, 1); }
+.semester-status-card small { display: block; margin-top: 9px; color: var(--primary); font-size: .7rem; font-weight: 600; }
+.countdown-panel { background: linear-gradient(145deg, rgba(23, 33, 58, .9), rgba(15, 22, 42, .88)); }
+.dashboard-countdowns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+.countdown-card { display: grid; gap: 4px; min-height: 86px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: rgba(8, 13, 27, .3); transition: transform 180ms ease, border-color 180ms ease, background 180ms ease; }
+.countdown-card:hover { transform: translateY(-2px); border-color: rgba(34, 211, 238, .45); background: rgba(20, 39, 60, .52); }
+.countdown-card > span { color: var(--text-dim); font-size: .65rem; font-weight: 600; }
+.countdown-card strong { overflow: hidden; font-size: .78rem; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.countdown-card small { color: var(--primary); font-size: .69rem; font-weight: 600; }
+.countdown-card.amber small { color: var(--accent); }
+.countdown-empty { display: grid; place-items: center; min-height: 150px; color: var(--text-dim); font-size: .78rem; text-align: center; }
+.agenda-section { margin-top: 44px; }
+.agenda-section .section-header { margin: 0 0 20px; }
+
 .week-controls { display: flex; gap: 7px; align-items: center; }
 .week-current { min-height: 36px; padding: 0 13px; border-radius: 11px; font-size: .76rem; }
 .legend-row { justify-content: flex-start; margin: -8px 0 16px; color: var(--text-dim); font-size: .76rem; }
@@ -347,6 +367,8 @@ h2 { letter-spacing: -0.025em; line-height: 1.12; }
 .timeline-title h3 { font-size: .92rem; }
 .timeline-item.is-featured .timeline-title h3 { color: var(--text); }
 .chat-source { background: rgba(192, 132, 252, .12); color: #c084fc; font-size: .59rem; }
+.timeline-countdown { flex: 0 0 auto; padding: 4px 7px; border: 1px solid rgba(34, 211, 238, .24); border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: .61rem; font-weight: 600; }
+.timeline-countdown.amber { border-color: rgba(245, 158, 11, .28); background: var(--accent-soft); color: var(--accent); }
 
 .form-dialog { width: min(100% - 32px, 520px); padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); box-shadow: 0 30px 110px rgba(0, 0, 0, .5); }
 .form-dialog::backdrop { background: rgba(2, 8, 23, .72); backdrop-filter: blur(7px); }
@@ -359,6 +381,23 @@ h2 { letter-spacing: -0.025em; line-height: 1.12; }
 .form-grid > div { display: grid; gap: 9px; }
 .dialog-check { align-self: end; min-height: 46px; padding-bottom: 12px; }
 .dialog-actions { display: flex; justify-content: end; gap: 9px; margin-top: 14px; }
+.task-attention-dialog { width: min(calc(100% - 32px), 620px); max-height: min(720px, calc(100vh - 32px)); overflow: auto; padding: 27px; border: 1px solid rgba(245, 158, 11, .48); border-radius: var(--radius-lg); background: radial-gradient(circle at 90% 0%, rgba(245, 158, 11, .12), transparent 17rem), linear-gradient(150deg, rgba(31, 32, 51, .98), rgba(12, 19, 37, .99)); color: var(--text); box-shadow: 0 30px 110px rgba(0, 0, 0, .58); }
+.task-attention-dialog::backdrop { background: rgba(2, 8, 23, .78); backdrop-filter: blur(8px); }
+.task-attention-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.task-attention-heading h2 { margin-top: 7px; font-size: clamp(1.55rem, 3vw, 2.15rem); }
+.task-attention-heading h2 span { display: inline-grid; place-items: center; min-width: 28px; height: 28px; margin-left: 5px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); font-size: .78rem; vertical-align: middle; }
+.task-attention-heading p { max-width: 45ch; margin-top: 9px; color: var(--text-soft); font-size: .77rem; line-height: 1.45; }
+.task-attention-list { display: grid; gap: 9px; margin-top: 22px; }
+.attention-task { display: flex; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: rgba(8, 13, 27, .38); }
+.attention-task > div { min-width: 0; flex: 1; }
+.attention-task strong, .attention-task span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attention-task strong { font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif; font-size: .83rem; }
+.attention-task span { margin-top: 4px; color: var(--text-dim); font-size: .68rem; }
+.attention-complete { flex: 0 0 auto; min-height: 32px; padding: 0 9px; border: 1px solid rgba(34, 211, 238, .28); border-radius: 9px; background: var(--primary-soft); color: var(--primary); font-size: .68rem; font-weight: 600; transition: transform 140ms ease, background 140ms ease; }
+.attention-complete:hover { transform: translateY(-1px); background: rgba(34, 211, 238, .18); }
+.attention-empty { display: grid; place-items: center; min-height: 150px; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--text-soft); text-align: center; }
+.attention-empty span { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 8px; border-radius: 50%; background: rgba(163, 230, 53, .13); color: var(--success); }
+.task-attention-note { margin-top: 17px; color: var(--text-dim); font-size: .7rem; line-height: 1.45; }
 
 .schedule-event[role="button"], .today-agenda-item[data-open-session] { cursor: pointer; }
 .schedule-event[role="button"]:hover, .schedule-event[role="button"]:focus-visible, .today-agenda-item[data-open-session]:hover, .today-agenda-item[data-open-session]:focus-visible { border-color: var(--course-color); box-shadow: 0 0 0 2px color-mix(in srgb, var(--course-color) 18%, transparent), 0 14px 30px rgba(2, 8, 23, .28); outline: none; }
@@ -436,6 +475,8 @@ h2 { letter-spacing: -0.025em; line-height: 1.12; }
   .nav-icon { width: auto; }
   .privacy-badge { justify-content: center; padding: 14px 4px; border: 0; background: transparent; }
   .hero-mosaic { grid-template-columns: minmax(0, 1.35fr) minmax(220px, .8fr); }
+  .semester-command-grid { grid-template-columns: 1fr; }
+  .semester-status-card, .countdown-panel { min-height: auto; }
   .attention-grid { grid-template-columns: 1fr 1fr; }
   .quote-card { grid-column: 1 / -1; min-height: auto; }
   .quote-card p { max-width: none; }
@@ -467,6 +508,11 @@ h2 { letter-spacing: -0.025em; line-height: 1.12; }
   .page-heading h1 { font-size: 2.45rem; }
   .heading-copy { font-size: .9rem; }
   .today-agenda-item { grid-template-columns: 48px minmax(0, 1fr) auto; padding: 9px 10px; }
+  .dashboard-countdowns { grid-template-columns: 1fr; }
+  .semester-week-number { margin-top: 24px; }
+  .task-attention-dialog { width: calc(100% - 20px); padding: 20px; }
+  .attention-task { align-items: flex-start; flex-wrap: wrap; }
+  .attention-complete { margin-left: 31px; }
   .conflict-panel-heading { gap: 9px; }
   .conflict-item { gap: 8px; }
   .next-card-main { min-height: 140px; }

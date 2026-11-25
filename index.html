@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260915-restructured-schedule" />
-    <script defer src="app.js?v=20260915-schedule-audit"></script>
+    <link rel="stylesheet" href="styles.css?v=20261125-academic-command" />
+    <script defer src="app.js?v=20261125-academic-command"></script>
   </head>
   <body>
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -79,41 +79,35 @@
           <section class="view is-visible" id="view-inicio" data-view-panel="inicio">
             <div class="page-heading fade-up">
               <div>
-                <p class="eyebrow" id="dashboard-date">Hoy · 31 de agosto de 2026</p>
-                <h1>Que tu semestre <em>tenga dirección.</em></h1>
-                <p class="heading-copy">Cinco cursos, una ruta clara y espacio para que lo pendiente deje de perseguirte.</p>
+                <p class="eyebrow" id="dashboard-date">Hoy</p>
+                <h1 id="semester-week-title">Semana académica</h1>
+                <p class="heading-copy" id="semester-week-range">Calculando el rango de la semana.</p>
               </div>
               <button class="button button-secondary pressable" data-open-dialog="task-dialog" type="button"><span>＋</span> Nueva tarea</button>
             </div>
 
-            <div class="hero-mosaic">
-              <article class="next-card panel panel-glow fade-up" style="--delay: 70ms">
-                <div class="card-topline"><span class="live-pill"><i></i> Hoy en tu agenda</span><span class="muted-label" id="today-agenda-count">Cargando…</span></div>
+            <div class="semester-command-grid">
+              <article class="semester-status-card panel fade-up" style="--delay: 60ms">
+                <div class="card-topline"><span class="eyebrow">Periodo regular 2026-II</span><span class="live-pill">17 semanas</span></div>
+                <strong class="semester-week-number" id="semester-week-title-card">Semana 01</strong>
+                <p id="semester-week-status">Calculando el estado del semestre.</p>
+                <div class="semester-progress-track"><span id="semester-progress" style="width:0%"></span></div>
+                <small id="semester-progress-label">0% del periodo de clases</small>
+              </article>
+              <article class="countdown-panel panel fade-up" style="--delay: 110ms">
+                <div class="card-topline"><span class="eyebrow">Próximos hitos oficiales</span><button class="text-button" data-view-target="fechas" type="button">Calendario <span>→</span></button></div>
+                <div class="dashboard-countdowns" id="dashboard-countdowns"></div>
+              </article>
+            </div>
+
+            <section class="agenda-section fade-up" style="--delay: 160ms">
+              <div class="section-header"><div><p class="eyebrow">Agenda del día</p><h2>Hoy</h2></div><button class="text-button" data-view-target="horario" type="button">Ver horario <span>→</span></button></div>
+              <article class="next-card panel panel-glow">
+                <div class="card-topline"><span class="live-pill"><i></i> Cursos y tareas</span><span class="muted-label" id="today-agenda-count">Cargando…</span></div>
                 <div class="today-agenda-list" id="today-agenda-list"></div>
-                <div class="next-card-footer"><span id="today-agenda-footer">Revisando tus cursos y tareas de hoy.</span><button class="text-button" data-view-target="horario" type="button">Ver horario <span>→</span></button></div>
+                <div class="next-card-footer"><span id="today-agenda-footer">Revisando tus cursos y tareas de hoy.</span><button class="text-button" data-view-target="plan" type="button">Abrir tareas <span>→</span></button></div>
               </article>
-              <article class="focus-card panel fade-up" style="--delay: 140ms">
-                <div class="card-topline"><span class="eyebrow">Pulso del semestre</span><span class="signal-mark">◒</span></div>
-                <div class="focus-score"><strong>68</strong><span>%<br /><small>en marcha</small></span></div>
-                <div class="score-bar"><span style="width:68%"></span></div>
-                <p>Las clases empiezan hoy. Hay <strong id="pending-blocks-count">2 docentes</strong> por confirmar.</p>
-                <button class="text-button" data-view-target="fechas" type="button">Revisar hitos <span>→</span></button>
-              </article>
-            </div>
-
-            <div class="metric-grid fade-up" style="--delay: 210ms">
-              <article class="metric-card"><span class="metric-label">Cursos activos</span><strong>05</strong><span class="metric-note" id="metric-schedule-summary">25 h confirmadas · 0 h provisionales · 0 sin horario</span></article>
-              <article class="metric-card"><span class="metric-label">Próxima ventana</span><strong>07 sep</strong><span class="metric-note">Exoneración de cursos</span></article>
-              <article class="metric-card"><span class="metric-label">Tareas abiertas</span><strong id="metric-tasks">03</strong><span class="metric-note">Organizadas por prioridad</span></article>
-              <article class="metric-card accent-metric"><span class="metric-label">Cierre de clases</span><strong>23 dic</strong><span class="metric-note">Publicación de notas el mismo día</span></article>
-            </div>
-
-            <div class="section-header"><div><p class="eyebrow">Vista rápida</p><h2>Lo que merece tu atención</h2></div><button class="text-button" data-view-target="plan" type="button">Abrir plan completo <span>→</span></button></div>
-            <div class="attention-grid">
-              <article class="attention-card pending-card"><div class="attention-icon amber">!</div><div><span class="card-tag">Docentes pendientes</span><h3>Dos asignaciones por cerrar</h3><p>IS-286 espera docente para su práctica e IS-386 espera docente para su laboratorio. Los horarios ya están registrados.</p></div><button class="mini-arrow" data-view-target="horario" type="button" aria-label="Ver pendientes">↗</button></article>
-              <article class="attention-card"><div class="attention-icon cyan">↗</div><div><span class="card-tag">Siguiente foco</span><h3>Subir criterios de evaluación</h3><p>El periodo oficial para sílabos y porcentajes termina el 04 de septiembre.</p></div><button class="mini-arrow" data-view-target="notas" type="button" aria-label="Ver calculadora de notas">↗</button></article>
-              <article class="quote-card"><span class="quote-mark">“</span><p>Una semana visible es una semana que puedes decidir.</p><span class="quote-caption">— tu tablero de ruta</span></article>
-            </div>
+            </section>
           </section>
 
           <section class="view" id="view-horario" data-view-panel="horario" hidden>
@@ -121,17 +115,17 @@
               <div><p class="eyebrow" id="schedule-week-label">Semana del 31 de agosto</p><h1>Horario <em>en contexto.</em></h1><p class="heading-copy">Los bloques con línea discontinua siguen sujetos a confirmación docente.</p></div>
               <div class="week-controls"><button class="icon-button" id="prev-week" type="button" aria-label="Semana anterior">←</button><button class="week-current" id="week-current" type="button">Esta semana</button><button class="icon-button" id="next-week" type="button" aria-label="Semana siguiente">→</button></div>
             </div>
-            <div class="legend-row"><span><i class="legend-dot confirmed"></i> Horario confirmado</span><span><i class="legend-dot pending"></i> Docente pendiente</span><span class="schedule-total" id="schedule-total">25 h confirmadas · 0 h provisionales · 0 sin horario</span></div>
+            <div class="legend-row"><span><i class="legend-dot confirmed"></i> Horario confirmado</span><span><i class="legend-dot pending"></i> Docente pendiente</span></div>
             <div class="schedule-shell panel"><div class="schedule-scroll"><div class="calendar-grid" id="calendar-grid"></div></div></div>
             <div class="schedule-notes"><article class="note-strip"><span class="note-icon">i</span><div><strong>Docentes pendientes</strong><p>IS-286: docente de práctica · IS-386: docente de laboratorio. PS-182 mantiene su práctica fija del viernes.</p></div></article><button class="button button-secondary pressable" data-open-dialog="task-dialog" type="button">＋ Añadir recordatorio</button></div>
             <section class="conflict-panel panel" id="conflict-panel" hidden aria-live="polite"></section>
           </section>
 
           <section class="view" id="view-notas" data-view-panel="notas" hidden>
-            <div class="page-heading compact-heading"><div><p class="eyebrow">Control de rendimiento</p><h1>Notas <em>sin sorpresas.</em></h1><p class="heading-copy">Registra cada evaluación con el porcentaje exacto de tu sílabo y mira cuánto necesitas.</p></div><button class="button button-secondary pressable" id="reset-grades" type="button">Restablecer ejemplos</button></div>
+            <div class="page-heading compact-heading"><div><p class="eyebrow">Control de rendimiento</p><h1>Notas <em>sin sorpresas.</em></h1><p class="heading-copy">Registra cada evaluación con las ponderaciones oficiales y mira cuánto necesitas.</p></div><button class="button button-secondary pressable" id="reset-grades" type="button">Borrar notas registradas</button></div>
             <div class="grade-summary panel"><div><span class="eyebrow">Promedio proyectado</span><strong id="overall-average">—</strong><p id="overall-status">Completa tus evaluaciones para ver el promedio.</p></div><div class="grade-summary-bars"><div><span>Aprobación estimada</span><div class="score-bar"><span id="overall-progress" style="width:0%"></span></div></div><small>Escala vigesimal · nota mínima de referencia: 10.5</small></div></div>
             <div class="course-grade-grid" id="course-grade-grid"></div>
-            <p class="source-note">Los porcentajes se cargan desde los sílabos proporcionados. Si un curso no tiene ponderación legible, queda marcado como “por configurar” para que no se invente ningún criterio.</p>
+            <p class="source-note">Las seis ponderaciones fueron actualizadas con la información proporcionada y suman 100% en cada curso. Puedes ajustar una distribución desde la ficha detallada si el docente publica una corrección.</p>
           </section>
 
           <section class="view" id="view-plan" data-view-panel="plan" hidden>
@@ -142,15 +136,15 @@
 
           <section class="view" id="view-fechas" data-view-panel="fechas" hidden>
             <div class="page-heading compact-heading"><div><p class="eyebrow">Calendario oficial · UNSCH</p><h1>Fechas que <em>marcan el ritmo.</em></h1><p class="heading-copy">Hitos del calendario académico y administrativo 2026-II presencial, reajustado.</p></div><a class="official-chip" href="https://enlinea.unsch.edu.pe/wp-content/uploads/2026/08/CALENDARIO-N2026-2-RCU-No-1618-2026-UNSCH-CU.pdf" target="_blank" rel="noreferrer">Abrir calendario oficial ↗</a></div>
-            <div class="date-highlight-grid"><article class="date-highlight"><span class="date-number">31</span><div><span class="eyebrow">Agosto 2026</span><h3>Inicio de clases</h3><p>El semestre entra en marcha.</p></div></article><article class="date-highlight hot"><span class="date-number">07</span><div><span class="eyebrow">Sep — Oct 2026</span><h3>Exoneración de cursos</h3><p>Solicitudes, expedientes y exámenes.</p></div></article><article class="date-highlight"><span class="date-number">23</span><div><span class="eyebrow">Diciembre 2026</span><h3>Final de clases</h3><p>Notas finales publicadas este mismo día.</p></div></article></div>
             <div class="timeline panel" id="date-timeline"></div>
-            <p class="source-note">La franja de exoneración se registra como periodo oficial del 07 de septiembre al 30 de octubre de 2026. El tablero conserva el texto resumido para facilitar la planificación.</p>
+            <p class="source-note">Calendario contrastado con la Resolución de Consejo Universitario N.º 1618-2026-UNSCH-CU. Los hitos destacados muestran su cuenta regresiva o estado actual.</p>
           </section>
         </div>
       </main>
     </div>
 
     <dialog class="form-dialog" id="task-dialog"><form method="dialog" id="task-form"><div class="dialog-heading"><div><span class="eyebrow">Organiza tu siguiente paso</span><h2>Nueva tarea</h2></div><button class="dialog-close" value="cancel" type="submit" aria-label="Cerrar">×</button></div><label for="task-title">Qué necesitas hacer</label><input id="task-title" name="title" required placeholder="Ej. Leer capítulo 2" /><div class="form-grid"><div><label for="task-course">Curso</label><select id="task-course" name="course"></select></div><div><label for="task-date">Fecha</label><input id="task-date" name="date" type="date" /></div></div><div class="form-grid"><div><label for="task-priority">Prioridad</label><select id="task-priority" name="priority"><option value="Alta">Alta</option><option value="Media" selected>Media</option><option value="Baja">Baja</option></select></div><label class="check-line dialog-check"><input id="task-reminder" name="reminder" type="checkbox" checked /><span>Recordarme</span></label></div><div class="dialog-actions"><button class="button button-secondary" value="cancel" type="submit">Cancelar</button><button class="button button-primary" id="save-task" value="default" type="submit">Guardar tarea</button></div></form></dialog>
+    <dialog class="task-attention-dialog" id="task-attention-dialog" aria-labelledby="task-attention-title"><div class="task-attention-heading"><div><span class="eyebrow">Pendientes al abrir</span><h2 id="task-attention-title">Tareas por cerrar <span id="task-attention-count">0</span></h2><p id="task-attention-copy">Revisando tus tareas pendientes.</p></div><button class="dialog-close" id="task-attention-close" type="button" aria-label="Cerrar pendientes">×</button></div><div class="task-attention-list" id="task-attention-list"></div><p class="task-attention-note">Marca una tarea o usa “Completar” para cerrarla. Volverá a mostrarse al iniciar mientras existan pendientes.</p></dialog>
     <dialog class="form-dialog" id="book-dialog"><form method="dialog" id="book-form"><div class="dialog-heading"><div><span class="eyebrow">Biblioteca personal</span><h2>Añadir recurso</h2></div><button class="dialog-close" value="cancel" type="submit" aria-label="Cerrar">×</button></div><label for="book-title">Título o recurso</label><input id="book-title" name="title" required placeholder="Ej. Operating System Concepts" /><div class="form-grid"><div><label for="book-author">Autor / enlace corto</label><input id="book-author" name="author" placeholder="Silberschatz · PDF" /></div><div><label for="book-course">Curso</label><select id="book-course" name="course"></select></div></div><div class="dialog-actions"><button class="button button-secondary" value="cancel" type="submit">Cancelar</button><button class="button button-primary" value="default" type="submit">Guardar recurso</button></div></form></dialog>
     <dialog class="form-dialog" id="project-dialog"><form method="dialog" id="project-form"><div class="dialog-heading"><div><span class="eyebrow">Portafolio y práctica</span><h2>Nuevo proyecto</h2></div><button class="dialog-close" value="cancel" type="submit" aria-label="Cerrar">×</button></div><label for="project-title">Nombre del proyecto</label><input id="project-title" name="title" required placeholder="Ej. Simulador de procesos" /><div class="form-grid"><div><label for="project-course">Curso / área</label><select id="project-course" name="course"></select></div><div><label for="project-status">Estado</label><select id="project-status" name="status"><option>Idea</option><option selected>En progreso</option><option>Listo</option></select></div></div><label for="project-note">Próximo entregable</label><input id="project-note" name="note" placeholder="Ej. Definir alcance y repositorio" /><div class="dialog-actions"><button class="button button-secondary" value="cancel" type="submit">Cancelar</button><button class="button button-primary" value="default" type="submit">Guardar proyecto</button></div></form></dialog>
     <dialog class="course-dialog" id="course-dialog" aria-labelledby="course-dialog-title">

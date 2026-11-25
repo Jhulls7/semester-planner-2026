@@ -7,13 +7,16 @@
   const ACCESS_PIN = '[PIN eliminado]';
   const PBKDF2_ITERATIONS = 160000;
   const MIN_PASS_GRADE = 10.5;
+  const WEIGHT_SCHEMA_VERSION = 2;
+  const SEMESTER = { start: '2026-08-31', end: '2026-12-23', weeks: 17 };
 
   const COURSES = [
-    { id: 'is286', code: 'IS-286', name: 'Modelado y Análisis de Software', room: 'H-202', teacher: 'Por confirmar', section: 'A', credits: 4, color: '#22d3ee', hours: 6, source: '08deebed-2242-49ec-805a-dbcf2dccabb2.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
-    { id: 'is380', code: 'IS-380', name: 'Sistemas operativos', room: 'H-203', teacher: 'Jose Elías Yauri Vidalón', section: 'A', credits: 4, color: '#a3e635', hours: 5, source: '08deebed-3c59-4468-8e5f-20c836c95d1a.pdf', provisional: false, weights: [{ name: '1er examen', weight: 25 }, { name: '2do examen', weight: 25 }, { name: 'Promedio de prácticas en el salón', weight: 20 }, { name: 'Proyecto final del curso', weight: 10 }, { name: 'Promedio de laboratorio', weight: 20 }] },
-    { id: 'is384', code: 'IS-384', name: 'Sistemas digitales y arquitectura de computadoras', room: 'H-203', teacher: 'Mg. Lezama CHRISTIAN LEZAMA CUELLAR', section: 'B', credits: 4, color: '#f59e0b', hours: 6, source: '08deebed-3e89-46d3-841a-1077815f914f.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
-    { id: 'is386', code: 'IS-386', name: 'Innovación tecnológica, creatividad y emprendimiento', room: 'H-203', teacher: 'Dr. Manuel Lagos Barzola', section: 'B', credits: 3, color: '#fb7185', hours: 4, source: '08def703-15d4-43c6-8ac8-8625432715f3.pdf', provisional: true, weights: [{ name: 'IUPP · criterios por confirmar', weight: 100 }] },
-    { id: 'ps182', code: 'PS-182', name: 'Psicología y desarrollo humano', room: 'H-206', teacher: 'Dra. Olga Hurtado Ambrocio', section: 'B', credits: 3, color: '#c084fc', hours: 4, source: 'Silabo_-_PS-182_-_Psicologia_y_desarrollo_Humano.pdf', provisional: false, weights: [{ name: 'Primer examen', weight: 33 }, { name: 'Segundo examen', weight: 33 }, { name: 'Trabajo grupal', weight: 34 }] }
+    { id: 'is286', code: 'IS-286', name: 'Modelado y Análisis de Software', room: 'H-202', teacher: 'Por confirmar', section: 'A', credits: 4, color: '#22d3ee', hours: 6, source: 'Sistema de evaluación proporcionado para 2026-II', provisional: false, weights: [{ name: 'Examen parcial (EP)', weight: 20 }, { name: 'Examen final (EF)', weight: 20 }, { name: 'Promedio de talleres de salón (PT)', weight: 20 }, { name: 'Promedio de laboratorios (PL)', weight: 20 }, { name: 'Trabajo de investigación (TI)', weight: 20 }] },
+    { id: 'is380', code: 'IS-380', name: 'Sistemas operativos', room: 'H-203', teacher: 'Jose Elías Yauri Vidalón', section: 'A', credits: 4, color: '#a3e635', hours: 5, source: 'Ponderaciones registradas en SIIGE para 2026-II', provisional: false, weights: [{ name: '1er examen', weight: 25 }, { name: '2do examen', weight: 25 }, { name: 'Promedio de prácticas en el salón', weight: 20 }, { name: 'Proyecto final del curso', weight: 10 }, { name: 'Promedio de laboratorio', weight: 20 }] },
+    { id: 'is384', code: 'IS-384', name: 'Sistemas digitales y arquitectura de computadores', room: 'H-203', teacher: 'Mg. Lezama CHRISTIAN LEZAMA CUELLAR', section: 'B', credits: 4, color: '#f59e0b', hours: 6, source: 'Ponderaciones registradas en SIIGE para 2026-II', provisional: false, weights: [{ name: 'Examen parcial (EP)', weight: 20 }, { name: 'Examen final (EF)', weight: 30 }, { name: 'Promedio de prácticas (PP)', weight: 20 }, { name: 'Promedio de laboratorio (PL)', weight: 15 }, { name: 'Trabajos académicos (TA)', weight: 15 }] },
+    { id: 'is386', code: 'IS-386', name: 'Innovación tecnológica, creatividad y emprendimiento', room: 'H-203', teacher: 'Dr. Manuel Lagos Barzola', section: 'B', credits: 3, color: '#fb7185', hours: 4, source: 'Ponderaciones registradas en SIIGE para 2026-II', provisional: false, weights: [{ name: '1er examen', weight: 20 }, { name: '2do examen', weight: 20 }, { name: 'Prácticas en salón', weight: 10 }, { name: 'Proyecto final', weight: 50 }] },
+    { id: 'is481', code: 'IS-481', name: 'Metodología de la Investigación Científica', room: 'Por definir', teacher: 'Por definir', section: 'Por definir', credits: 0, color: '#38bdf8', hours: 0, source: 'Ponderaciones registradas en SIIGE para 2026-II', provisional: false, scheduleEnabled: false, weights: [{ name: '1er examen', weight: 20 }, { name: '2do examen', weight: 20 }, { name: 'Prácticas en salón', weight: 10 }, { name: 'Proyecto final', weight: 50 }] },
+    { id: 'ps182', code: 'PS-182', name: 'Psicología y desarrollo humano', room: 'H-206', teacher: 'Dra. Olga Hurtado Ambrocio', section: 'B', credits: 3, color: '#c084fc', hours: 4, source: 'Sílabo PS-182 · 2026-II', provisional: false, weights: [{ name: 'Examen parcial', weight: 33 }, { name: 'Examen final', weight: 33 }, { name: 'Trabajos prácticos', weight: 34 }] }
   ];
 
   const SESSIONS = [
@@ -34,57 +37,38 @@
   const UNSCHEDULED = [];
 
   const ACADEMIC_DATES = [
-    { date: '03–05 ago', label: 'Publicación de horarios proyectados', detail: 'Horarios teóricos y prácticos proyectados por las Escuelas Profesionales.', tone: 'muted' },
-    { date: '10–11 ago', label: 'Matrícula regular', detail: 'Generación de esquemas de pago, pagos y matrícula regular.', tone: 'muted' },
-    { date: '10–13 ago', label: 'Nivelación, rectificación y validación', detail: 'Solicitudes de nivelación, rectificación presencial y validación de pagos.', tone: 'muted' },
-    { date: '14 ago', label: 'Citación extraordinaria', detail: 'Reajuste de carga académica con número real de matriculados.', tone: 'muted' },
-    { date: '17 ago', label: 'Reajuste de carga académica', detail: 'Remisión a la DGA por los Directores de Departamento Académico.', tone: 'muted' },
-    { date: '18–21 ago', label: 'Revisión del reajuste', detail: 'Revisión técnica y publicación de horarios con número real de matriculados.', tone: 'muted' },
-    { date: '24–28 ago', label: 'Horario final reajustado', detail: 'Publicación del horario final por las Escuelas Profesionales.', tone: 'muted' },
-    { date: '24 ago–04 sep', label: 'Sílabos y ponderaciones', detail: 'Subida de sílabos y ponderación de criterios de evaluación en el SIIGE.', tone: 'cyan' },
-    { date: '31 ago', label: 'Inicio de clases', detail: 'Inicio del semestre académico 2026-II · presencial.', tone: 'cyan', featured: true },
-    { date: '07 sep–30 oct', label: 'Exoneración de cursos', detail: 'Presentación de solicitudes, remisión de expedientes y administración de exámenes de exoneración.', tone: 'amber', featured: true },
-    { date: '07 sep–30 oct', label: 'Cursos únicos', detail: 'Solicitudes, expedientes y administración de exámenes de cursos únicos.', tone: 'muted' },
-    { date: '26 sep–04 oct', label: 'Olimpiadas deportivas inter escuelas', detail: 'Actividad institucional.', tone: 'muted' },
-    { date: '05–09 oct', label: 'Proyección académica 2027-I', detail: 'Proyección del número de estudiantes por asignatura.', tone: 'muted' },
-    { date: '12–16 oct', label: 'Petición de cursos 2027-I', detail: 'Las Escuelas Profesionales solicitan cursos a los Departamentos Académicos.', tone: 'muted' },
-    { date: '19–23 oct', label: 'Distribución de carga 2027-I', detail: 'Elaboración y remisión de la distribución de carga académica.', tone: 'muted' },
-    { date: '26–30 oct', label: 'Evaluación de distribución', detail: 'Evaluación de la distribución de asignaturas por la DGA.', tone: 'muted' },
-    { date: '26 oct–06 nov', label: 'Cuestionario de desempeño docente', detail: 'Llenado virtual en el SIIGE.', tone: 'muted' },
-    { date: '09–13 nov', label: 'Horarios 2027-I', detail: 'Elaboración de horarios proyectados de clases teóricas y prácticas.', tone: 'muted' },
-    { date: '18–20 nov', label: 'Desmatrícula', detail: 'Desmatrícula previa generación de esquemas de pago en el SIIGE.', tone: 'muted' },
-    { date: '16–17 dic', label: 'Programación de sustitutorios', detail: 'Programación de fecha, hora y lugar de exámenes sustitutorios.', tone: 'muted' },
-    { date: '18 dic', label: 'Subida de notas al SIIGE', detail: 'Registro de evaluaciones sin publicación de notas.', tone: 'muted' },
-    { date: '21–22 dic', label: 'Exámenes sustitutorios', detail: 'Administración de exámenes sustitutorios en las Escuelas Profesionales.', tone: 'amber' },
-    { date: '23 dic', label: 'Fin de clases y notas finales', detail: 'Finalización de clases y publicación de notas finales de cursos regulares.', tone: 'cyan', featured: true },
-    { date: '24 dic', label: 'Programación de aplazados', detail: 'Programación de exámenes aplazados por los Departamentos Académicos.', tone: 'muted' },
-    { date: '28 dic', label: 'Matrícula para aplazados', detail: 'Fecha incorporada desde el chat “Acelera carrera Ingeniería Sistemas”.', tone: 'muted', fromChat: true },
-    { date: '29–30 dic', label: 'Exámenes aplazados', detail: 'Periodo incorporado desde el chat “Acelera carrera Ingeniería Sistemas”.', tone: 'muted', fromChat: true }
+    { date: '24 ago–04 sep', start: '2026-08-24', end: '2026-09-04', label: 'Sílabos y ponderaciones', detail: 'Registro de sílabos y ponderación de criterios de evaluación en el SIIGE.', tone: 'cyan' },
+    { date: '31 ago', start: '2026-08-31', end: '2026-08-31', label: 'Inicio de clases', detail: 'Inicio del semestre académico 2026-II presencial.', tone: 'cyan', important: true },
+    { date: '07 sep–30 oct', start: '2026-09-07', end: '2026-10-30', label: 'Exoneración de cursos', detail: 'Solicitudes, expedientes y administración de exámenes de exoneración.', tone: 'amber' },
+    { date: '07 sep–30 oct', start: '2026-09-07', end: '2026-10-30', label: 'Cursos únicos', detail: 'Solicitudes, expedientes y administración de exámenes de cursos únicos.', tone: 'muted' },
+    { date: '26 sep–04 oct', start: '2026-09-26', end: '2026-10-04', label: 'Olimpiadas deportivas interescuelas', detail: 'Actividad institucional programada por la universidad.', tone: 'muted' },
+    { date: '26 oct–06 nov', start: '2026-10-26', end: '2026-11-06', label: 'Cuestionario de desempeño docente', detail: 'Llenado virtual del cuestionario en el SIIGE.', tone: 'muted' },
+    { date: '18–20 nov', start: '2026-11-18', end: '2026-11-20', label: 'Desmatrícula', detail: 'Desmatrícula previa generación de esquela de pago en el SIIGE.', tone: 'muted' },
+    { date: '16–17 dic', start: '2026-12-16', end: '2026-12-17', label: 'Programación de sustitutorios', detail: 'Docentes programan fecha, hora y lugar de los exámenes sustitutorios.', tone: 'amber', important: true },
+    { date: '18 dic', start: '2026-12-18', end: '2026-12-18', label: 'Registro de notas', detail: 'Subida de notas al SIIGE, sin publicación de notas.', tone: 'amber', important: true },
+    { date: '21–22 dic', start: '2026-12-21', end: '2026-12-22', label: 'Exámenes sustitutorios', detail: 'Administración de exámenes sustitutorios en las escuelas profesionales.', tone: 'amber', important: true },
+    { date: '23 dic', start: '2026-12-23', end: '2026-12-23', label: 'Fin de clases y notas finales', detail: 'Finalización de clases y publicación de notas finales de cursos regulares en el SIIGE.', tone: 'cyan', important: true },
+    { date: '24 dic', start: '2026-12-24', end: '2026-12-24', label: 'Programación de aplazados', detail: 'Programación de exámenes aplazados por los departamentos académicos.', tone: 'muted' },
+    { date: '24–28 dic', start: '2026-12-24', end: '2026-12-28', label: 'Solicitud de cursos vacacionales 2027-0', detail: 'Periodo oficial para solicitar cursos vacacionales.', tone: 'muted' },
+    { date: '28 dic', start: '2026-12-28', end: '2026-12-28', label: 'Matrícula para aplazados', detail: 'Matrícula y generación de esquelas de pago en el SIIGE.', tone: 'amber', important: true },
+    { date: '29–30 dic', start: '2026-12-29', end: '2026-12-30', label: 'Exámenes aplazados', detail: 'Administración de exámenes aplazados.', tone: 'amber', important: true },
+    { date: '30 dic', start: '2026-12-30', end: '2026-12-30', label: 'Entrega de registros', detail: 'Entrega de registros de evaluación y acción docente a los departamentos académicos.', tone: 'muted' }
   ];
 
   const DEFAULT_STATE = {
     grades: {},
     weightOverrides: {},
+    weightSchemaVersion: WEIGHT_SCHEMA_VERSION,
     courseSupport: {},
-    tasks: [
-      { id: 't1', title: 'Pedir confirmación de práctica IS-380', courseId: 'is380', date: '2026-09-04', priority: 'Alta', reminder: true, done: false },
-      { id: 't2', title: 'Guardar ponderaciones de cada sílabo', courseId: 'ps182', date: '2026-09-04', priority: 'Alta', reminder: true, done: false },
-      { id: 't3', title: 'Revisar requisitos de exoneración', courseId: 'personal', date: '2026-09-07', priority: 'Media', reminder: true, done: false }
-    ],
-    books: [
-      { id: 'b1', title: 'Sílabo PS-182 · base de notas', author: 'Documento de curso', courseId: 'ps182', status: 'En revisión' },
-      { id: 'b2', title: 'Operating System Concepts', author: 'Silberschatz · referencia', courseId: 'is380', status: 'Por leer' }
-    ],
-    projects: [
-      { id: 'p1', title: 'Panel de horario 2026-II', courseId: 'personal', status: 'En progreso', note: 'Publicar versión para uso diario' },
-      { id: 'p2', title: 'Idea de emprendimiento tecnológico', courseId: 'is386', status: 'Idea', note: 'Definir problema y usuario' }
-    ]
+    tasks: [],
+    books: [],
+    projects: []
   };
 
   const clone = (value) => JSON.parse(JSON.stringify(value));
   let state = clone(DEFAULT_STATE);
   let vaultKey = null;
-  let selectedWeekStart = new Date(2026, 7, 31);
+  let selectedWeekStart = null;
   let activeCourseId = null;
   let activeSessionId = null;
 
@@ -115,6 +99,8 @@
   function addDays(date, days) { const next = new Date(date); next.setDate(next.getDate() + days); return next; }
   function sameDay(first, second) { return first.getFullYear() === second.getFullYear() && first.getMonth() === second.getMonth() && first.getDate() === second.getDate(); }
   function currentDate() { const now = new Date(); return new Date(now.getFullYear(), now.getMonth(), now.getDate()); }
+  function startOfWeek(date) { const start = new Date(date); start.setDate(start.getDate() - dayIndexForDate(start)); return start; }
+  function daysBetween(first, second) { return Math.round((second - first) / 86400000); }
   function dayIndexForDate(date) { return (date.getDay() + 6) % 7; }
   function formatTime(hour) { return `${String(hour).padStart(2, '0')}:00`; }
   function formatLongDate(date) { return date.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
@@ -122,7 +108,14 @@
   function normalizeState(saved) {
     const base = clone(DEFAULT_STATE);
     saved = saved || {};
-    return { ...base, ...saved, grades: saved.grades || {}, weightOverrides: saved.weightOverrides || {}, courseSupport: saved.courseSupport || {}, tasks: saved.tasks || [], books: saved.books || [], projects: saved.projects || [] };
+    const legacyTaskTitles = new Set(['Pedir confirmación de práctica IS-380', 'Guardar ponderaciones de cada sílabo', 'Revisar requisitos de exoneración']);
+    const hasCurrentWeights = saved.weightSchemaVersion === WEIGHT_SCHEMA_VERSION;
+    const grades = { ...(saved.grades || {}) };
+    if (!hasCurrentWeights) ['is286', 'is384', 'is386'].forEach((courseId) => delete grades[courseId]);
+    const tasks = (saved.tasks || []).filter((task) => !(String(task.id).match(/^t[1-3]$/) && legacyTaskTitles.has(task.title)));
+    const books = (saved.books || []).filter((book) => !['b1', 'b2'].includes(book.id));
+    const projects = (saved.projects || []).filter((project) => !['p1', 'p2'].includes(project.id));
+    return { ...base, ...saved, weightSchemaVersion: WEIGHT_SCHEMA_VERSION, grades, weightOverrides: hasCurrentWeights ? (saved.weightOverrides || {}) : {}, courseSupport: saved.courseSupport || {}, tasks, books, projects };
   }
 
   async function deriveKey(password, salt) {
@@ -169,7 +162,7 @@
       throw new Error('Este navegador aún no tiene una bóveda configurada');
     }
     const vault = localStorage.getItem(STORAGE_KEY);
-    if (vault) state = await decryptState(vaultKey, vault);
+    if (vault) { state = await decryptState(vaultKey, vault); await saveVault(); }
     else await saveVault();
   }
   async function tryTrustedUnlock() {
@@ -178,6 +171,7 @@
     try {
       vaultKey = await crypto.subtle.importKey('raw', base64ToBytes(storedKey), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
       state = await decryptState(vaultKey, localStorage.getItem(STORAGE_KEY));
+      await saveVault();
       return true;
     } catch {
       localStorage.removeItem(TRUST_KEY);
@@ -197,6 +191,7 @@
     $('#app-shell').classList.remove('is-locked');
     $('#app-shell').setAttribute('aria-hidden', 'false');
     renderAll();
+    window.setTimeout(showTaskAttention, 220);
   }
   function lockNow() {
     forgetTrustedBrowser();
@@ -253,6 +248,7 @@
     if (viewName === 'notas') renderGrades();
     if (viewName === 'plan') renderPlan();
     if (viewName === 'fechas') renderDates();
+    if (viewName === 'inicio') renderSemesterOverview();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -264,13 +260,54 @@
     renderGrades();
     renderPlan();
     renderDates();
+    renderSemesterOverview();
     updateTaskMetric();
   }
   function populateCourseSelects() {
     const options = `<option value="personal">Personal</option>${COURSES.map((course) => `<option value="${course.id}">${course.code} · ${escapeHTML(course.name)}</option>`).join('')}`;
     ['task-course', 'book-course', 'project-course'].forEach((id) => { const select = $(`#${id}`); if (select) select.innerHTML = options; });
   }
-  function updateTaskMetric() { $('#metric-tasks').textContent = String(state.tasks.filter((task) => !task.done).length).padStart(2, '0'); }
+  function updateTaskMetric() {
+    const count = state.tasks.filter((task) => !task.done).length;
+    const badge = $('#task-attention-count');
+    if (badge) badge.textContent = String(count);
+  }
+
+  function milestoneCountdown(item, today = currentDate()) {
+    const start = localDate(item.start);
+    const end = localDate(item.end || item.start);
+    if (today < start) {
+      const days = daysBetween(today, start);
+      return days === 1 ? 'Mañana' : `Faltan ${days} días`;
+    }
+    if (today <= end) {
+      const days = daysBetween(today, end);
+      return days === 0 ? 'Último día' : `En curso · quedan ${days} días`;
+    }
+    const days = daysBetween(end, today);
+    return days === 1 ? 'Finalizó ayer' : `Finalizó hace ${days} días`;
+  }
+
+  function renderSemesterOverview() {
+    const today = currentDate();
+    const semesterStart = localDate(SEMESTER.start);
+    const semesterEnd = localDate(SEMESTER.end);
+    const totalDays = Math.max(1, daysBetween(semesterStart, semesterEnd));
+    const elapsedDays = Math.min(totalDays, Math.max(0, daysBetween(semesterStart, today)));
+    const week = Math.min(SEMESTER.weeks, Math.max(1, Math.floor(Math.max(0, daysBetween(semesterStart, today)) / 7) + 1));
+    const progress = Math.round((elapsedDays / totalDays) * 100);
+    const active = today >= semesterStart && today <= semesterEnd;
+    $('#dashboard-date').textContent = `Hoy · ${formatLongDate(today)}`;
+    $('#semester-week-title').textContent = `Semana ${week}`;
+    $('#semester-week-title-card').textContent = `Semana ${week} de ${SEMESTER.weeks}`;
+    $('#semester-week-range').textContent = `${formatLongDate(startOfWeek(today))} — ${formatLongDate(addDays(startOfWeek(today), 6))}`;
+    $('#semester-week-status').textContent = active ? `Semana ${week} de ${SEMESTER.weeks} · ${daysBetween(today, semesterEnd)} días para el cierre de clases.` : (today < semesterStart ? 'El semestre aún no inicia.' : 'El periodo regular de clases ya concluyó.');
+    $('#semester-progress').style.width = `${progress}%`;
+    $('#semester-progress-label').textContent = `${progress}% del periodo de clases`;
+    const countdowns = ACADEMIC_DATES.filter((item) => item.important).filter((item) => localDate(item.end || item.start) >= today).slice(0, 4);
+    const container = $('#dashboard-countdowns');
+    container.innerHTML = countdowns.length ? countdowns.map((item) => `<article class="countdown-card ${item.tone}"><span>${escapeHTML(item.date)}</span><strong>${escapeHTML(item.label)}</strong><small>${escapeHTML(milestoneCountdown(item, today))}</small></article>`).join('') : '<div class="countdown-empty">No quedan hitos oficiales importantes en el calendario.</div>';
+  }
 
   function getConflictPairs() {
     const pairs = [];
@@ -306,6 +343,7 @@
   function renderCalendar() {
     const grid = $('#calendar-grid');
     if (!grid) return;
+    if (!selectedWeekStart) selectedWeekStart = startOfWeek(currentDate());
     const days = Array.from({ length: 7 }, (_, index) => addDays(selectedWeekStart, index));
     grid.innerHTML = '';
     const timeHeader = document.createElement('div');
@@ -355,12 +393,6 @@
       event.innerHTML = `<div class="event-stripe"></div><div class="event-code">${course.code} ${conflict ? '<span class="conflict-tag">Cruce</span>' : ''}</div><strong>${escapeHTML(session.type)}</strong><span class="event-time">${formatTime(session.start)} – ${formatTime(session.end)}</span><span class="event-room">${escapeHTML(sessionLocation(course, session))}</span><span class="event-status">${session.status === 'pending' ? 'Pendiente · ' : ''}${escapeHTML(session.note)}</span>`;
       grid.append(event);
     });
-    const confirmedHours = SESSIONS.filter((session) => session.status === 'confirmed').reduce((sum, session) => sum + session.end - session.start, 0);
-    const pendingHours = SESSIONS.filter((session) => session.status === 'pending').reduce((sum, session) => sum + session.end - session.start, 0);
-    $('#schedule-total').textContent = `${confirmedHours} h confirmadas · ${pendingHours} h provisionales · ${UNSCHEDULED.length} sin horario`;
-    $('#metric-schedule-summary').textContent = `${confirmedHours} h confirmadas · ${pendingHours} h provisionales · ${UNSCHEDULED.length} sin horario`;
-    const pendingTeachers = SESSIONS.filter((session) => session.teacherPending).length;
-    $('#pending-blocks-count').textContent = `${pendingTeachers} docente${pendingTeachers === 1 ? '' : 's'}`;
     $('#week-current').textContent = `${formatWeekDate(days[0])} — ${formatWeekDate(days[6])}`;
     $('#schedule-week-label').textContent = `Semana del ${formatLongDate(days[0])}`;
     renderConflictPanel();
@@ -408,7 +440,7 @@
       const note = result.final !== null ? (result.final >= MIN_PASS_GRADE ? 'Aprobación estimada' : 'Requiere refuerzo') : result.knownWeight ? `${result.knownWeight}% cargado · fórmula parcial` : 'Aún sin evaluaciones';
       const fields = courseWeights(course).map((item, index) => `<div class="grade-row"><div><strong>${escapeHTML(item.name)}</strong><span>${item.weight}% del curso</span></div><input class="grade-input focus-glow" data-course="${course.id}" data-grade-index="${index}" type="number" min="0" max="20" step="0.1" inputmode="decimal" value="${entries[index] ?? ''}" placeholder="—" aria-label="Nota de ${escapeHTML(item.name)}" /></div>`).join('');
       const needed = result.needed === null ? result.final !== null ? 'Ponderación completa' : '—' : result.needed.toFixed(2);
-      return `<article class="grade-card panel fade-up" style="--delay:${courseIndex * 55}ms;--course-color:${course.color}"><div class="grade-card-head"><div><span class="course-kicker">${course.code}</span><h2>${escapeHTML(course.name)}</h2></div><div class="course-score"><strong>${scoreLabel}</strong><span>/ 20</span></div></div><div class="grade-badges"><span class="course-dot" style="background:${course.color}"></span><span>${course.provisional ? 'Ponderación IUPP · por configurar' : 'Ponderación cargada desde sílabo'}</span><span class="grade-status">${note}</span></div><div class="grade-rows">${fields}</div><div class="grade-card-foot"><span>Para llegar a ${MIN_PASS_GRADE}: <strong>${needed}${result.needed !== null ? ' en lo restante' : ''}</strong></span><span class="grade-source">${escapeHTML(course.source)}</span></div></article>`;
+      return `<article class="grade-card panel fade-up" style="--delay:${courseIndex * 55}ms;--course-color:${course.color}"><div class="grade-card-head"><div><span class="course-kicker">${course.code}</span><h2>${escapeHTML(course.name)}</h2></div><div class="course-score"><strong>${scoreLabel}</strong><span>/ 20</span></div></div><div class="grade-badges"><span class="course-dot" style="background:${course.color}"></span><span>Ponderación oficial registrada</span><span class="grade-status">${note}</span></div><div class="grade-rows">${fields}</div><div class="grade-card-foot"><span>Para llegar a ${MIN_PASS_GRADE}: <strong>${needed}${result.needed !== null ? ' en lo restante' : ''}</strong></span><span class="grade-source">${escapeHTML(course.source)}</span></div></article>`;
     }).join('');
     $$('.grade-input').forEach((input) => input.addEventListener('change', handleGradeChange));
     updateOverallGrade();
@@ -444,13 +476,42 @@
     $$('[data-task-toggle]').forEach((input) => input.addEventListener('change', handleTaskToggle));
     $$('[data-delete-type]').forEach((button) => button.addEventListener('click', handleDeleteItem));
   }
-  async function handleTaskToggle(event) { const task = state.tasks.find((item) => item.id === event.currentTarget.dataset.taskToggle); if (task) task.done = event.currentTarget.checked; await saveVault(); renderPlan(); updateTaskMetric(); renderTodayAgenda(); }
-  async function handleDeleteItem(event) { const type = event.currentTarget.dataset.deleteType; const key = `${type}s`; state[key] = state[key].filter((item) => item.id !== event.currentTarget.dataset.deleteId); await saveVault(); renderPlan(); updateTaskMetric(); renderTodayAgenda(); }
+  function pendingTasks() { return state.tasks.filter((task) => !task.done).sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31') || (a.priority || '').localeCompare(b.priority || '')); }
+  function renderTaskAttention() {
+    const list = $('#task-attention-list');
+    if (!list) return;
+    const tasks = pendingTasks();
+    $('#task-attention-count').textContent = String(tasks.length);
+    $('#task-attention-copy').textContent = tasks.length ? `Tienes ${tasks.length} tarea${tasks.length === 1 ? '' : 's'} pendiente${tasks.length === 1 ? '' : 's'} que requiere${tasks.length === 1 ? '' : 'n'} atención.` : 'No tienes tareas pendientes.';
+    list.innerHTML = tasks.length ? tasks.map((task) => `<article class="attention-task"><label class="task-check"><input type="checkbox" data-attention-task-toggle="${task.id}" /><span></span></label><div><strong>${escapeHTML(task.title)}</strong><span>${escapeHTML(courseName(task.courseId))} · ${formatShortDate(task.date)} · ${escapeHTML(task.priority)}</span></div><button class="attention-complete" type="button" data-attention-task-complete="${task.id}">Completar</button></article>`).join('') : '<div class="attention-empty"><span>✓</span><strong>Todo cerrado por ahora.</strong></div>';
+    $$('[data-attention-task-toggle]').forEach((input) => input.addEventListener('change', handleAttentionTaskToggle));
+    $$('[data-attention-task-complete]').forEach((button) => button.addEventListener('click', handleAttentionTaskComplete));
+  }
+  function showTaskAttention() {
+    const dialog = $('#task-attention-dialog');
+    if (!dialog?.showModal || dialog.open || !pendingTasks().length) return;
+    renderTaskAttention();
+    dialog.showModal();
+  }
+  async function completeTask(taskId) {
+    const task = state.tasks.find((item) => item.id === taskId);
+    if (!task) return;
+    task.done = true;
+    await saveVault();
+    renderPlan();
+    updateTaskMetric();
+    renderTodayAgenda();
+    renderTaskAttention();
+  }
+  async function handleTaskToggle(event) { const task = state.tasks.find((item) => item.id === event.currentTarget.dataset.taskToggle); if (task) { task.done = event.currentTarget.checked; await saveVault(); renderPlan(); updateTaskMetric(); renderTodayAgenda(); renderTaskAttention(); } }
+  async function handleAttentionTaskToggle(event) { if (event.currentTarget.checked) await completeTask(event.currentTarget.dataset.attentionTaskToggle); }
+  async function handleAttentionTaskComplete(event) { await completeTask(event.currentTarget.dataset.attentionTaskComplete); }
+  async function handleDeleteItem(event) { const type = event.currentTarget.dataset.deleteType; const key = `${type}s`; state[key] = state[key].filter((item) => item.id !== event.currentTarget.dataset.deleteId); await saveVault(); renderPlan(); updateTaskMetric(); renderTodayAgenda(); renderTaskAttention(); }
 
   function renderDates() {
     const timeline = $('#date-timeline');
     if (!timeline) return;
-    timeline.innerHTML = ACADEMIC_DATES.map((item) => `<article class="timeline-item ${item.featured ? 'is-featured' : ''}"><div class="timeline-date ${item.tone}">${escapeHTML(item.date)}</div><div class="timeline-pin ${item.tone}"></div><div class="timeline-copy"><div class="timeline-title"><h3>${escapeHTML(item.label)}</h3>${item.fromChat ? '<span class="chat-source">Desde chat</span>' : ''}</div><p>${escapeHTML(item.detail)}</p></div></article>`).join('');
+    timeline.innerHTML = ACADEMIC_DATES.map((item) => `<article class="timeline-item ${item.important ? 'is-featured' : ''}"><div class="timeline-date ${item.tone}">${escapeHTML(item.date)}</div><div class="timeline-pin ${item.tone}"></div><div class="timeline-copy"><div class="timeline-title"><h3>${escapeHTML(item.label)}</h3>${item.important ? `<span class="timeline-countdown ${item.tone}">${escapeHTML(milestoneCountdown(item))}</span>` : ''}</div><p>${escapeHTML(item.detail)}</p></div></article>`).join('');
   }
 
   function renderCourseSummary(course, session) {
@@ -561,7 +622,7 @@
     if (event.submitter?.value === 'cancel') return closeDialog(event.currentTarget);
     const form = event.currentTarget;
     state.tasks.push({ id: uid('task'), title: $('#task-title').value.trim(), courseId: $('#task-course').value, date: $('#task-date').value, priority: $('#task-priority').value, reminder: $('#task-reminder').checked, done: false });
-    await saveVault(); closeDialog(form); renderPlan(); updateTaskMetric(); renderTodayAgenda();
+    await saveVault(); closeDialog(form); renderPlan(); updateTaskMetric(); renderTodayAgenda(); renderTaskAttention();
   }
   async function handleBookForm(event) {
     event.preventDefault();
@@ -620,10 +681,11 @@
     $('#plan-add').addEventListener('click', () => openDialog('task-dialog'));
     $('#prev-week').addEventListener('click', () => { selectedWeekStart = addDays(selectedWeekStart, -7); renderCalendar(); });
     $('#next-week').addEventListener('click', () => { selectedWeekStart = addDays(selectedWeekStart, 7); renderCalendar(); });
-    $('#week-current').addEventListener('click', () => { selectedWeekStart = new Date(2026, 7, 31); renderCalendar(); });
+    $('#week-current').addEventListener('click', () => { selectedWeekStart = startOfWeek(currentDate()); renderCalendar(); });
     $('#task-form').addEventListener('submit', handleTaskForm);
     $('#book-form').addEventListener('submit', handleBookForm);
     $('#project-form').addEventListener('submit', handleProjectForm);
+    $('#task-attention-close').addEventListener('click', () => $('#task-attention-dialog').close());
     $('#course-dialog-close').addEventListener('click', () => $('#course-dialog').close());
     $('#course-detail-button').addEventListener('click', () => { const course = courseById(activeCourseId); if (course) { renderCourseDetail(course); setCourseDialogView('detail'); } });
     $('#course-summary-back').addEventListener('click', () => setCourseDialogView('summary'));
