@@ -88,6 +88,7 @@
   let selectedWeekStart = null;
   let activeCourseId = null;
   let activeSessionId = null;
+  let gradeSaveTimer = null;
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -463,18 +464,46 @@
     const weights = courseWeights(course);
     let knownWeight = 0;
     let contribution = 0;
+    const pendingIndexes = [];
     weights.forEach((item, index) => {
       const note = Number(entries[index]);
       if (Number.isFinite(note) && note >= 0 && note <= 20) {
         knownWeight += item.weight;
         contribution += note * (item.weight / 100);
-      }
+      } else pendingIndexes.push(index);
     });
-    const remainingWeight = 100 - knownWeight;
+    const remainingWeight = pendingIndexes.reduce((sum, index) => sum + weights[index].weight, 0);
     const projected = knownWeight ? contribution / (knownWeight / 100) : null;
-    const final = remainingWeight === 0 ? contribution : null;
-    const needed = remainingWeight > 0 ? Math.max(0, Math.min(20, (MIN_PASS_GRADE - contribution) / (remainingWeight / 100))) : null;
-    return { knownWeight, contribution, remainingWeight, projected, final, needed };
+    const final = pendingIndexes.length === 0 ? contribution : null;
+    const guaranteed = contribution >= MIN_PASS_GRADE;
+    const needed = remainingWeight > 0 && !guaranteed ? (MIN_PASS_GRADE - contribution) / (remainingWeight / 100) : 0;
+    const unreachable = remainingWeight > 0 && !guaranteed && contribution + remainingWeight * 0.2 < MIN_PASS_GRADE;
+    return { knownWeight, contribution, remainingWeight, pendingIndexes, projected, final, needed, guaranteed, unreachable };
+  }
+  function refreshGradeCard(course) {
+    const card = $(`.grade-card[data-grade-course="${course.id}"]`);
+    if (!card) return;
+    const result = courseAverage(course);
+    const weights = courseWeights(course);
+    const entries = state.grades[course.id] || {};
+    const score = card.querySelector('.course-score strong');
+    score.textContent = result.final !== null ? result.final.toFixed(2) : result.projected !== null ? `${result.projected.toFixed(2)}*` : '—';
+    const status = card.querySelector('.grade-status');
+    status.textContent = result.final !== null ? (result.final >= MIN_PASS_GRADE ? 'Aprobado' : 'Requiere refuerzo') : result.guaranteed ? 'Aprobación asegurada' : result.unreachable ? 'Mínima inalcanzable' : result.knownWeight ? `${result.knownWeight}% cargado · fórmula parcial` : 'Aún sin evaluaciones';
+    card.querySelectorAll('.grade-row').forEach((row, index) => {
+      const input = row.querySelector('.grade-input');
+      const saved = Number(entries[index]);
+      const hasGrade = Number.isFinite(saved) && saved >= 0 && saved <= 20;
+      const helper = row.querySelector('.grade-row-help');
+      if (hasGrade) helper.textContent = `${weights[index].weight}% · aporta ${(saved * weights[index].weight / 100).toFixed(2)} pts`;
+      else if (result.unreachable) helper.textContent = `${weights[index].weight}% · no alcanza ni con 20 en lo pendiente`;
+      else if (result.guaranteed) helper.textContent = `${weights[index].weight}% · mínima necesaria: 0.0`;
+      else helper.textContent = `${weights[index].weight}% · mínimo si mantienes ese promedio en lo pendiente`;
+      input.placeholder = hasGrade ? '—' : result.unreachable ? '>20' : result.needed.toFixed(1);
+      input.title = hasGrade ? `Aporte ponderado: ${(saved * weights[index].weight / 100).toFixed(2)} puntos` : result.unreachable ? 'No es posible alcanzar la nota aprobatoria con las evaluaciones pendientes.' : `Nota mínima aproximada: ${result.needed.toFixed(2)} si obtienes el mismo promedio en las evaluaciones pendientes.`;
+    });
+    const needed = result.unreachable ? 'Inalcanzable' : result.final !== null ? (result.final >= MIN_PASS_GRADE ? 'Aprobado' : 'No aprobó') : result.guaranteed ? 'Asegurada · 0.0 restante' : result.needed.toFixed(2);
+    card.querySelector('.grade-card-foot').innerHTML = `<span>Aporte actual: <strong>${result.contribution.toFixed(2)} pts</strong> · mínimo ${MIN_PASS_GRADE}: <strong>${needed}${result.remainingWeight && !result.guaranteed && !result.unreachable ? ' en cada pendiente (promedio)' : ''}</strong></span><span class="grade-source">${escapeHTML(course.source)}</span>`;
   }
   function renderGrades() {
     const container = $('#course-grade-grid');
@@ -483,24 +512,38 @@
       const entries = state.grades[course.id] || {};
       const result = courseAverage(course);
       const scoreLabel = result.final !== null ? result.final.toFixed(2) : result.projected !== null ? `${result.projected.toFixed(2)}*` : '—';
-      const note = result.final !== null ? (result.final >= MIN_PASS_GRADE ? 'Aprobación estimada' : 'Requiere refuerzo') : result.knownWeight ? `${result.knownWeight}% cargado · fórmula parcial` : 'Aún sin evaluaciones';
-      const fields = courseWeights(course).map((item, index) => `<div class="grade-row"><div><strong>${escapeHTML(item.name)}</strong><span>${item.weight}% del curso</span></div><input class="grade-input focus-glow" data-course="${course.id}" data-grade-index="${index}" type="number" min="0" max="20" step="0.1" inputmode="decimal" value="${entries[index] ?? ''}" placeholder="—" aria-label="Nota de ${escapeHTML(item.name)}" /></div>`).join('');
-      const needed = result.needed === null ? result.final !== null ? 'Ponderación completa' : '—' : result.needed.toFixed(2);
-      return `<article class="grade-card panel fade-up" style="--delay:${courseIndex * 55}ms;--course-color:${course.color}"><div class="grade-card-head"><div><span class="course-kicker">${course.code}</span><h2>${escapeHTML(course.name)}</h2></div><div class="course-score"><strong>${scoreLabel}</strong><span>/ 20</span></div></div><div class="grade-badges"><span class="course-dot" style="background:${course.color}"></span><span>Ponderación oficial registrada</span><span class="grade-status">${note}</span></div><div class="grade-rows">${fields}</div><div class="grade-card-foot"><span>Para llegar a ${MIN_PASS_GRADE}: <strong>${needed}${result.needed !== null ? ' en lo restante' : ''}</strong></span><span class="grade-source">${escapeHTML(course.source)}</span></div></article>`;
+      const note = result.final !== null ? (result.final >= MIN_PASS_GRADE ? 'Aprobado' : 'Requiere refuerzo') : result.guaranteed ? 'Aprobación asegurada' : result.unreachable ? 'Mínima inalcanzable' : result.knownWeight ? `${result.knownWeight}% cargado · fórmula parcial` : 'Aún sin evaluaciones';
+      const fields = courseWeights(course).map((item, index) => {
+        const value = Number(entries[index]);
+        const hasGrade = Number.isFinite(value) && value >= 0 && value <= 20;
+        const help = hasGrade ? `${item.weight}% · aporta ${(value * item.weight / 100).toFixed(2)} pts` : result.unreachable ? `${item.weight}% · no alcanza ni con 20 en lo pendiente` : result.guaranteed ? `${item.weight}% · mínima necesaria: 0.0` : `${item.weight}% · mínimo si mantienes ese promedio en lo pendiente`;
+        const placeholder = hasGrade ? '—' : result.unreachable ? '>20' : result.needed.toFixed(1);
+        return `<div class="grade-row"><div><strong>${escapeHTML(item.name)}</strong><span class="grade-row-help">${help}</span></div><input class="grade-input focus-glow" data-course="${course.id}" data-grade-index="${index}" type="number" min="0" max="20" step="0.1" inputmode="decimal" value="${entries[index] ?? ''}" placeholder="${placeholder}" aria-label="Nota de ${escapeHTML(item.name)}" title="${hasGrade ? `Aporte ponderado: ${(value * item.weight / 100).toFixed(2)} puntos` : 'El mínimo se actualiza al completar las demás notas.'}" /></div>`;
+      }).join('');
+      const needed = result.unreachable ? 'Inalcanzable' : result.final !== null ? (result.final >= MIN_PASS_GRADE ? 'Aprobado' : 'No aprobó') : result.guaranteed ? 'Asegurada · 0.0 restante' : result.needed.toFixed(2);
+      const remainingCopy = result.remainingWeight && !result.guaranteed && !result.unreachable ? ' en cada pendiente (promedio)' : '';
+      return `<article class="grade-card panel fade-up" data-grade-course="${course.id}" style="--delay:${courseIndex * 55}ms;--course-color:${course.color}"><div class="grade-card-head"><div><span class="course-kicker">${course.code}</span><h2>${escapeHTML(course.name)}</h2></div><div class="course-score"><strong>${scoreLabel}</strong><span>/ 20</span></div></div><div class="grade-badges"><span class="course-dot" style="background:${course.color}"></span><span>Ponderación oficial registrada</span><span class="grade-status">${note}</span></div><div class="grade-rows">${fields}</div><div class="grade-card-foot"><span>Aporte actual: <strong>${result.contribution.toFixed(2)} pts</strong> · mínimo ${MIN_PASS_GRADE}: <strong>${needed}${remainingCopy}</strong></span><span class="grade-source">${escapeHTML(course.source)}</span></div></article>`;
     }).join('');
-    $$('.grade-input').forEach((input) => input.addEventListener('change', handleGradeChange));
+    $$('.grade-input').forEach((input) => input.addEventListener('input', handleGradeChange));
     updateOverallGrade();
   }
-  async function handleGradeChange(event) {
+  function handleGradeChange(event) {
     const input = event.currentTarget;
-    let value = input.value === '' ? null : Number(input.value);
-    if (value !== null) value = Math.max(0, Math.min(20, value));
+    const raw = input.value;
+    let value = raw === '' ? null : Number(raw);
+    if (value !== null && Number.isFinite(value)) {
+      value = Math.max(0, Math.min(20, value));
+      if (Number(input.value) !== value) input.value = String(value);
+    }
     const courseId = input.dataset.course;
     const index = input.dataset.gradeIndex;
     state.grades[courseId] = state.grades[courseId] || {};
     if (value === null) delete state.grades[courseId][index]; else state.grades[courseId][index] = value;
-    await saveVault();
-    renderGrades();
+    const course = courseById(courseId);
+    if (course) refreshGradeCard(course);
+    updateOverallGrade();
+    clearTimeout(gradeSaveTimer);
+    gradeSaveTimer = setTimeout(() => saveVault(), 350);
   }
   function updateOverallGrade() {
     const complete = COURSES.map(courseAverage).filter((result) => result.final !== null);

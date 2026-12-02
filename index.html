@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261201-final-activities" />
-    <script defer src="app.js?v=20261201-final-activities"></script>
+    <link rel="stylesheet" href="styles.css?v=20261201-grade-calculator" />
+    <script defer src="app.js?v=20261201-grade-calculator"></script>
   </head>
   <body>
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -124,6 +124,7 @@
           <section class="view" id="view-notas" data-view-panel="notas" hidden>
             <div class="page-heading compact-heading"><div><p class="eyebrow">Control de rendimiento</p><h1>Notas <em>sin sorpresas.</em></h1><p class="heading-copy">Registra cada evaluación con las ponderaciones oficiales y mira cuánto necesitas.</p></div><button class="button button-secondary pressable" id="reset-grades" type="button">Borrar notas registradas</button></div>
             <div class="grade-summary panel"><div><span class="eyebrow">Promedio proyectado</span><strong id="overall-average">—</strong><p id="overall-status">Completa tus evaluaciones para ver el promedio.</p></div><div class="grade-summary-bars"><div><span>Aprobación estimada</span><div class="score-bar"><span id="overall-progress" style="width:0%"></span></div></div><small>Escala vigesimal · nota mínima de referencia: 10.5</small></div></div>
+            <p class="grade-calculator-hint">Los campos vacíos muestran la nota mínima promedio que necesitas en todas las evaluaciones pendientes. El aporte y el cálculo se actualizan mientras escribes; si borras una nota, vuelve a aparecer el mínimo sugerido.</p>
             <div class="course-grade-grid" id="course-grade-grid"></div>
             <p class="source-note">Las seis ponderaciones fueron actualizadas con la información proporcionada y suman 100% en cada curso. Puedes ajustar una distribución desde la ficha detallada si el docente publica una corrección.</p>
           </section>

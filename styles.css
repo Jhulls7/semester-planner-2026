@@ -280,6 +280,7 @@ h2 { letter-spacing: -0.025em; line-height: 1.12; }
 .grade-summary-bars > div { display: flex; align-items: center; gap: 15px; color: var(--text-soft); font-size: .76rem; }
 .grade-summary-bars .score-bar { flex: 1; }
 .grade-summary-bars small { color: var(--text-dim); font-size: .68rem; }
+.grade-calculator-hint { margin: 0 0 14px; color: var(--text-dim); font-size: .75rem; line-height: 1.5; }
 .course-grade-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grade-card { --course-color: var(--primary); padding: 22px; }
 .grade-card-head { align-items: start; }
@@ -295,7 +296,8 @@ h2 { letter-spacing: -0.025em; line-height: 1.12; }
 .grade-row strong, .grade-row span { display: block; }
 .grade-row strong { font-family: 'IBM Plex Sans', sans-serif; font-size: .82rem; font-weight: 500; }
 .grade-row span { margin-top: 2px; color: var(--text-dim); font-size: .68rem; }
-.grade-input { width: 63px; min-height: 38px; border: 1px solid var(--line-strong); border-radius: 10px; outline: none; background: rgba(8, 13, 27, .62); color: var(--text); text-align: center; }
+.grade-input { flex: 0 0 82px; width: 82px; min-height: 38px; border: 1px solid var(--line-strong); border-radius: 10px; outline: none; background: rgba(8, 13, 27, .62); color: var(--text); text-align: center; }
+.grade-input::placeholder { color: var(--course-color); opacity: .9; font-size: .72rem; font-weight: 700; }
 .grade-input:focus { border-color: var(--course-color); box-shadow: 0 0 0 4px color-mix(in srgb, var(--course-color) 15%, transparent); }
 .grade-card-foot { align-items: start; margin-top: 16px; color: var(--text-soft); font-size: .72rem; }
 .grade-card-foot strong { color: var(--course-color); }
