@@ -8,6 +8,7 @@
   const PBKDF2_ITERATIONS = 160000;
   const MIN_PASS_GRADE = 10.5;
   const WEIGHT_SCHEMA_VERSION = 2;
+  const FINAL_ACTIVITY_VERSION = 1;
   const SEMESTER = { start: '2026-08-31', end: '2026-12-23', weeks: 17 };
 
   const COURSES = [
@@ -55,12 +56,28 @@
     { date: '30 dic', start: '2026-12-30', end: '2026-12-30', label: 'Entrega de registros', detail: 'Entrega de registros de evaluación y acción docente a los departamentos académicos.', tone: 'muted' }
   ];
 
+  const FINAL_ACTIVITIES = [
+    { id: 'final-is384-practical-exam-2026', title: 'Examen práctico · Luque', courseId: 'is384', date: '2026-12-03', kind: 'Examen', priority: 'Alta', reminder: true, done: false },
+    { id: 'final-is384-project-undated-2026', title: 'Entrega de trabajo final', courseId: 'is384', date: '', kind: 'Entrega', priority: 'Alta', reminder: true, done: false },
+    { id: 'final-is384-final-exam-2026', title: 'Examen final · Lezama', courseId: 'is384', date: '2026-12-08', kind: 'Examen', priority: 'Alta', reminder: true, done: false },
+    { id: 'final-is286-final-exam-2026', title: 'Examen final', courseId: 'is286', date: '2026-12-15', kind: 'Examen', priority: 'Alta', reminder: true, done: false },
+    { id: 'final-is286-project-2026', title: 'Entrega de trabajo final', courseId: 'is286', date: '2026-12-11', kind: 'Entrega', priority: 'Alta', reminder: true, done: false },
+    { id: 'final-is386-lab-project-2026', title: 'Entrega de trabajo final · laboratorio', courseId: 'is386', date: '2026-12-04', kind: 'Entrega en laboratorio', priority: 'Alta', reminder: true, done: false },
+    { id: 'final-is386-project-2026', title: 'Entrega de trabajo final', courseId: 'is386', date: '2026-12-07', kind: 'Entrega', priority: 'Alta', reminder: true, done: false },
+    { id: 'final-is380-final-exam-undated-2026', title: 'Examen final', courseId: 'is380', date: '', kind: 'Examen', priority: 'Alta', reminder: true, done: false },
+    { id: 'final-is380-lab-work-2026', title: 'Desarrollar trabajo de laboratorio', courseId: 'is380', date: '2026-12-03', kind: 'Laboratorio', priority: 'Alta', reminder: true, done: false },
+    { id: 'final-is380-project-undated-2026', title: 'Entrega de proyecto final · artículo de 8 páginas', courseId: 'is380', date: '', kind: 'Entrega', priority: 'Alta', reminder: true, done: false },
+    { id: 'final-is481-project-2026', title: 'Entrega de trabajo final', courseId: 'is481', date: '2026-12-05', kind: 'Entrega', priority: 'Alta', reminder: true, done: false },
+    { id: 'final-is481-final-exam-tentative-2026', title: 'Examen final · fecha tentativa', courseId: 'is481', date: '2026-12-05', tentative: true, kind: 'Examen tentativo', priority: 'Alta', reminder: true, done: false }
+  ];
+
   const DEFAULT_STATE = {
     grades: {},
     weightOverrides: {},
     weightSchemaVersion: WEIGHT_SCHEMA_VERSION,
+    finalActivityVersion: FINAL_ACTIVITY_VERSION,
     courseSupport: {},
-    tasks: [],
+    tasks: FINAL_ACTIVITIES,
     books: [],
     projects: []
   };
@@ -92,8 +109,16 @@
   }
   function formatShortDate(iso) {
     const date = localDate(iso);
-    if (!date) return 'Sin fecha';
+    if (!date) return 'Por definir';
     return date.toLocaleDateString('es-PE', { day: '2-digit', month: 'short' }).replace('.', '');
+  }
+  function taskDateLabel(task) { return `${formatShortDate(task.date)}${task.tentative && task.date ? ' · Tentativa' : ''}`; }
+  function taskDueCountdown(task, today = currentDate()) {
+    const due = localDate(task.date);
+    if (!due) return 'Fecha por definir';
+    const delta = daysBetween(today, due);
+    const label = delta === 0 ? 'Hoy' : delta === 1 ? 'Mañana' : delta > 0 ? `Faltan ${delta} días` : delta === -1 ? 'Venció ayer' : `Venció hace ${Math.abs(delta)} días`;
+    return task.tentative ? `Tentativo · ${label.toLowerCase()}` : label;
   }
   function formatWeekDate(date) { return date.toLocaleDateString('es-PE', { day: '2-digit', month: 'short' }).replace('.', ''); }
   function addDays(date, days) { const next = new Date(date); next.setDate(next.getDate() + days); return next; }
@@ -112,10 +137,13 @@
     const hasCurrentWeights = saved.weightSchemaVersion === WEIGHT_SCHEMA_VERSION;
     const grades = { ...(saved.grades || {}) };
     if (!hasCurrentWeights) ['is286', 'is384', 'is386'].forEach((courseId) => delete grades[courseId]);
-    const tasks = (saved.tasks || []).filter((task) => !(String(task.id).match(/^t[1-3]$/) && legacyTaskTitles.has(task.title)));
+    const tasksById = new Map();
+    if ((saved.finalActivityVersion || 0) < FINAL_ACTIVITY_VERSION) FINAL_ACTIVITIES.forEach((task) => tasksById.set(task.id, task));
+    (saved.tasks || []).filter((task) => !(String(task.id).match(/^t[1-3]$/) && legacyTaskTitles.has(task.title))).forEach((task) => tasksById.set(task.id, task));
+    const tasks = [...tasksById.values()];
     const books = (saved.books || []).filter((book) => !['b1', 'b2'].includes(book.id));
     const projects = (saved.projects || []).filter((project) => !['p1', 'p2'].includes(project.id));
-    return { ...base, ...saved, weightSchemaVersion: WEIGHT_SCHEMA_VERSION, grades, weightOverrides: hasCurrentWeights ? (saved.weightOverrides || {}) : {}, courseSupport: saved.courseSupport || {}, tasks, books, projects };
+    return { ...base, ...saved, weightSchemaVersion: WEIGHT_SCHEMA_VERSION, finalActivityVersion: FINAL_ACTIVITY_VERSION, grades, weightOverrides: hasCurrentWeights ? (saved.weightOverrides || {}) : {}, courseSupport: saved.courseSupport || {}, tasks, books, projects };
   }
 
   async function deriveKey(password, salt) {
@@ -304,9 +332,27 @@
     $('#semester-week-status').textContent = active ? `Semana ${week} de ${SEMESTER.weeks} · ${daysBetween(today, semesterEnd)} días para el cierre de clases.` : (today < semesterStart ? 'El semestre aún no inicia.' : 'El periodo regular de clases ya concluyó.');
     $('#semester-progress').style.width = `${progress}%`;
     $('#semester-progress-label').textContent = `${progress}% del periodo de clases`;
-    const countdowns = ACADEMIC_DATES.filter((item) => item.important).filter((item) => localDate(item.end || item.start) >= today).slice(0, 4);
+    const courseCountdowns = pendingTasks().filter((task) => task.date).map((task) => ({
+      dateValue: task.date,
+      dateLabel: taskDateLabel(task),
+      label: task.title,
+      meta: `${courseName(task.courseId)} · ${task.kind || 'Actividad'}`,
+      countdown: taskDueCountdown(task, today),
+      tone: task.tentative ? 'amber' : 'cyan',
+      personal: true
+    }));
+    const officialCountdowns = ACADEMIC_DATES.filter((item) => item.important && localDate(item.end || item.start) >= today).map((item) => ({
+      dateValue: item.start,
+      dateLabel: item.date,
+      label: item.label,
+      meta: 'Calendario oficial UNSCH',
+      countdown: milestoneCountdown(item, today),
+      tone: item.tone,
+      personal: false
+    }));
+    const countdowns = [...courseCountdowns, ...officialCountdowns].sort((a, b) => localDate(a.dateValue) - localDate(b.dateValue)).slice(0, 4);
     const container = $('#dashboard-countdowns');
-    container.innerHTML = countdowns.length ? countdowns.map((item) => `<article class="countdown-card ${item.tone}"><span>${escapeHTML(item.date)}</span><strong>${escapeHTML(item.label)}</strong><small>${escapeHTML(milestoneCountdown(item, today))}</small></article>`).join('') : '<div class="countdown-empty">No quedan hitos oficiales importantes en el calendario.</div>';
+    container.innerHTML = countdowns.length ? countdowns.map((item) => `<article class="countdown-card ${item.tone} ${item.personal ? 'is-personal' : ''}"><span>${escapeHTML(item.dateLabel)}</span><strong>${escapeHTML(item.label)}</strong><small>${escapeHTML(item.meta)} · ${escapeHTML(item.countdown)}</small></article>`).join('') : '<div class="countdown-empty">No quedan actividades próximas en el calendario.</div>';
   }
 
   function getConflictPairs() {
@@ -470,7 +516,7 @@
     const projectList = $('#project-list');
     if (!taskList || !bookList || !projectList) return;
     const tasks = [...state.tasks].sort((a, b) => Number(a.done) - Number(b.done) || (a.date || '9999').localeCompare(b.date || '9999'));
-    taskList.innerHTML = tasks.length ? tasks.map((task) => `<article class="plan-item ${task.done ? 'is-done' : ''}"><label class="task-check"><input type="checkbox" data-task-toggle="${task.id}" ${task.done ? 'checked' : ''} /><span></span></label><div class="plan-item-copy"><strong>${escapeHTML(task.title)}</strong><span>${courseName(task.courseId)} · ${formatShortDate(task.date)}${task.reminder ? ' · recordatorio' : ''}</span></div><span class="priority priority-${task.priority.toLowerCase()}">${task.priority}</span><button class="item-delete" data-delete-type="task" data-delete-id="${task.id}" type="button" aria-label="Eliminar tarea">×</button></article>`).join('') : '<div class="empty-state"><span>✓</span><p>Todo despejado por aquí.</p></div>';
+    taskList.innerHTML = tasks.length ? tasks.map((task) => `<article class="plan-item ${task.done ? 'is-done' : ''}"><label class="task-check"><input type="checkbox" data-task-toggle="${task.id}" ${task.done ? 'checked' : ''} /><span></span></label><div class="plan-item-copy"><strong>${escapeHTML(task.title)}</strong><span>${courseName(task.courseId)} · ${escapeHTML(task.kind || 'Tarea')} · ${taskDateLabel(task)}${task.reminder ? ' · recordatorio' : ''}</span></div><span class="priority priority-${task.priority.toLowerCase()}">${task.priority}</span><button class="item-delete" data-delete-type="task" data-delete-id="${task.id}" type="button" aria-label="Eliminar tarea">×</button></article>`).join('') : '<div class="empty-state"><span>✓</span><p>Todo despejado por aquí.</p></div>';
     bookList.innerHTML = state.books.length ? state.books.map((book) => `<article class="plan-item book-item"><div class="book-spine" style="background:${courseById(book.courseId)?.color || '#22d3ee'}"></div><div class="plan-item-copy"><strong>${escapeHTML(book.title)}</strong><span>${escapeHTML(book.author || 'Sin autor')} · ${courseName(book.courseId)}</span></div><span class="status-label">${escapeHTML(book.status)}</span><button class="item-delete" data-delete-type="book" data-delete-id="${book.id}" type="button" aria-label="Eliminar recurso">×</button></article>`).join('') : '<div class="empty-state"><span>＋</span><p>Añade tu primera referencia.</p></div>';
     projectList.innerHTML = state.projects.length ? state.projects.map((project) => `<article class="project-item"><div class="project-orbit" style="--course-color:${courseById(project.courseId)?.color || '#22d3ee'}"><span></span></div><div class="plan-item-copy"><strong>${escapeHTML(project.title)}</strong><span>${courseName(project.courseId)} · ${escapeHTML(project.note || 'Sin próximo entregable')}</span></div><span class="status-label status-${project.status.toLowerCase().replaceAll(' ', '-')}">${escapeHTML(project.status)}</span><button class="item-delete" data-delete-type="project" data-delete-id="${project.id}" type="button" aria-label="Eliminar proyecto">×</button></article>`).join('') : '<div class="empty-state"><span>＋</span><p>Empieza un proyecto pequeño.</p></div>';
     $$('[data-task-toggle]').forEach((input) => input.addEventListener('change', handleTaskToggle));
@@ -483,7 +529,7 @@
     const tasks = pendingTasks();
     $('#task-attention-count').textContent = String(tasks.length);
     $('#task-attention-copy').textContent = tasks.length ? `Tienes ${tasks.length} tarea${tasks.length === 1 ? '' : 's'} pendiente${tasks.length === 1 ? '' : 's'} que requiere${tasks.length === 1 ? '' : 'n'} atención.` : 'No tienes tareas pendientes.';
-    list.innerHTML = tasks.length ? tasks.map((task) => `<article class="attention-task"><label class="task-check"><input type="checkbox" data-attention-task-toggle="${task.id}" /><span></span></label><div><strong>${escapeHTML(task.title)}</strong><span>${escapeHTML(courseName(task.courseId))} · ${formatShortDate(task.date)} · ${escapeHTML(task.priority)}</span></div><button class="attention-complete" type="button" data-attention-task-complete="${task.id}">Completar</button></article>`).join('') : '<div class="attention-empty"><span>✓</span><strong>Todo cerrado por ahora.</strong></div>';
+    list.innerHTML = tasks.length ? tasks.map((task) => `<article class="attention-task"><label class="task-check"><input type="checkbox" data-attention-task-toggle="${task.id}" /><span></span></label><div><strong>${escapeHTML(task.title)}</strong><span>${escapeHTML(courseName(task.courseId))} · ${escapeHTML(task.kind || 'Tarea')} · ${taskDateLabel(task)} · ${escapeHTML(taskDueCountdown(task))}</span></div><button class="attention-complete" type="button" data-attention-task-complete="${task.id}">Completar</button></article>`).join('') : '<div class="attention-empty"><span>✓</span><strong>Todo cerrado por ahora.</strong></div>';
     $$('[data-attention-task-toggle]').forEach((input) => input.addEventListener('change', handleAttentionTaskToggle));
     $$('[data-attention-task-complete]').forEach((button) => button.addEventListener('click', handleAttentionTaskComplete));
   }
@@ -512,6 +558,11 @@
     const timeline = $('#date-timeline');
     if (!timeline) return;
     timeline.innerHTML = ACADEMIC_DATES.map((item) => `<article class="timeline-item ${item.important ? 'is-featured' : ''}"><div class="timeline-date ${item.tone}">${escapeHTML(item.date)}</div><div class="timeline-pin ${item.tone}"></div><div class="timeline-copy"><div class="timeline-title"><h3>${escapeHTML(item.label)}</h3>${item.important ? `<span class="timeline-countdown ${item.tone}">${escapeHTML(milestoneCountdown(item))}</span>` : ''}</div><p>${escapeHTML(item.detail)}</p></div></article>`).join('');
+    const activityTimeline = $('#course-activity-timeline');
+    if (activityTimeline) {
+      const finalTasks = state.tasks.filter((task) => task.id.startsWith('final-')).sort((a, b) => (a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
+      activityTimeline.innerHTML = finalTasks.length ? finalTasks.map((task) => `<article class="timeline-item ${task.done ? 'is-complete' : 'is-featured'}"><div class="timeline-date ${task.tentative ? 'amber' : 'cyan'}">${escapeHTML(taskDateLabel(task))}</div><div class="timeline-pin ${task.tentative ? 'amber' : 'cyan'}"></div><div class="timeline-copy"><div class="timeline-title"><h3>${escapeHTML(task.title)}</h3><span class="timeline-countdown ${task.tentative ? 'amber' : 'cyan'}">${task.done ? 'Completado' : escapeHTML(taskDueCountdown(task))}</span></div><p>${escapeHTML(courseName(task.courseId))} · ${escapeHTML(task.kind || 'Actividad académica')}${task.tentative ? ' · Fecha tentativa' : ''}</p></div></article>`).join('') : '<div class="timeline-empty">No hay actividades finales pendientes.</div>';
+    }
   }
 
   function renderCourseSummary(course, session) {
@@ -621,7 +672,7 @@
     event.preventDefault();
     if (event.submitter?.value === 'cancel') return closeDialog(event.currentTarget);
     const form = event.currentTarget;
-    state.tasks.push({ id: uid('task'), title: $('#task-title').value.trim(), courseId: $('#task-course').value, date: $('#task-date').value, priority: $('#task-priority').value, reminder: $('#task-reminder').checked, done: false });
+    state.tasks.push({ id: uid('task'), title: $('#task-title').value.trim(), courseId: $('#task-course').value, kind: $('#task-kind').value || 'Tarea', date: $('#task-date').value, priority: $('#task-priority').value, reminder: $('#task-reminder').checked, done: false });
     await saveVault(); closeDialog(form); renderPlan(); updateTaskMetric(); renderTodayAgenda(); renderTaskAttention();
   }
   async function handleBookForm(event) {

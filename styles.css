@@ -211,11 +211,12 @@ h2 { letter-spacing: -0.025em; line-height: 1.12; }
 .semester-status-card small { display: block; margin-top: 9px; color: var(--primary); font-size: .7rem; font-weight: 600; }
 .countdown-panel { background: linear-gradient(145deg, rgba(23, 33, 58, .9), rgba(15, 22, 42, .88)); }
 .dashboard-countdowns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
-.countdown-card { display: grid; gap: 4px; min-height: 86px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: rgba(8, 13, 27, .3); transition: transform 180ms ease, border-color 180ms ease, background 180ms ease; }
+.countdown-card { display: grid; align-content: start; gap: 5px; min-height: 102px; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: rgba(8, 13, 27, .3); transition: transform 180ms ease, border-color 180ms ease, background 180ms ease; }
 .countdown-card:hover { transform: translateY(-2px); border-color: rgba(34, 211, 238, .45); background: rgba(20, 39, 60, .52); }
+.countdown-card.is-personal { border-left: 2px solid var(--primary); }
 .countdown-card > span { color: var(--text-dim); font-size: .65rem; font-weight: 600; }
 .countdown-card strong { overflow: hidden; font-size: .78rem; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
-.countdown-card small { color: var(--primary); font-size: .69rem; font-weight: 600; }
+.countdown-card small { color: var(--primary); font-size: .69rem; font-weight: 600; line-height: 1.35; }
 .countdown-card.amber small { color: var(--accent); }
 .countdown-empty { display: grid; place-items: center; min-height: 150px; color: var(--text-dim); font-size: .78rem; text-align: center; }
 .agenda-section { margin-top: 44px; }
@@ -366,6 +367,13 @@ h2 { letter-spacing: -0.025em; line-height: 1.12; }
 .timeline-title { display: flex; align-items: center; gap: 9px; }
 .timeline-title h3 { font-size: .92rem; }
 .timeline-item.is-featured .timeline-title h3 { color: var(--text); }
+.timeline-item.is-complete { opacity: .62; }
+.timeline-item.is-complete .timeline-title h3 { text-decoration: line-through; }
+.final-activities-heading { margin-top: 38px; }
+.final-activities-heading .muted-label { max-width: 34ch; text-align: right; }
+.activity-note { margin-top: 12px; padding: 13px 15px; border-left: 2px solid var(--accent); border-radius: 0 10px 10px 0; background: rgba(245, 158, 11, .07); color: var(--text-soft); font-size: .76rem; line-height: 1.5; }
+.activity-note strong { color: var(--accent); }
+.timeline-empty { padding: 24px; color: var(--text-dim); font-size: .8rem; }
 .chat-source { background: rgba(192, 132, 252, .12); color: #c084fc; font-size: .59rem; }
 .timeline-countdown { flex: 0 0 auto; padding: 4px 7px; border: 1px solid rgba(34, 211, 238, .24); border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: .61rem; font-weight: 600; }
 .timeline-countdown.amber { border-color: rgba(245, 158, 11, .28); background: var(--accent-soft); color: var(--accent); }
@@ -489,6 +497,8 @@ h2 { letter-spacing: -0.025em; line-height: 1.12; }
   .metric-grid { grid-template-columns: repeat(2, 1fr); }
   .date-highlight-grid { grid-template-columns: 1fr; }
   .date-highlight { min-height: 92px; }
+  .final-activities-heading { align-items: flex-start; }
+  .final-activities-heading .muted-label { text-align: left; }
   .compact-heading { align-items: start; }
   .compact-heading .week-controls, .official-chip { align-self: start; }
   .grade-summary { flex-direction: column; }
