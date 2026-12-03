@@ -17,6 +17,17 @@
     'exo-2027-II':['IS-583','IS-584','IS-586'],
     'unique-closure':['LE-182','IS-580','IS-585']
   };
+  function seedPlacements(route) {
+    const placements=JSON.parse(JSON.stringify(SEED_COURSES));
+    const fastUnique=['IS-385','IS-580','IS-585'];
+    const fastRoute=route.modalityPreferences?.['LE-182']==='regular' && fastUnique.every(code=>route.modalityPreferences?.[code]==='unique');
+    if(fastRoute) {
+      placements['reg-2027-II']=placements['reg-2027-II'].filter(code=>code!=='IS-385');
+      if(!placements['reg-2027-II'].includes('LE-182')) placements['reg-2027-II'].push('LE-182');
+      placements['unique-closure']=fastUnique;
+    }
+    return placements;
+  }
   const BASE_HISTORY = [...catalog().courses.filter(c => ['LE-181','MA-181','MD-181','AD-182','HI-182','IS-182','FS-281','IS-281','IS-283','MA-281','MA-283','ES-282','FS-282','IS-282','MA-282','MA-284','ES-381','IS-383','IS-389','DE-481','IS-483','IS-489','IS-484','IS-587','IS-882'].includes(c.code)).map(c=>c.code), 'IS-181'];
 
   function defaultScenario() {
@@ -39,6 +50,12 @@
       fixedPlacements: {},
       undo: null
     };
+  }
+  function recommendedScenario() {
+    const scenario=defaultScenario();
+    scenario.uniqueWindow={status:'authorized',term:'2028-I',notesPosted:true};
+    scenario.modalityPreferences={...scenario.modalityPreferences,'LE-182':'regular','IS-385':'unique','IS-580':'unique','IS-585':'unique'};
+    return scenario;
   }
   function defaultState() { const scenario=defaultScenario(); return {schemaVersion:1,base:JSON.parse(JSON.stringify(scenario)),scenario,undo:[]}; }
   const codeMap = () => new Map(catalog().courses.map(c=>[c.code,c]));
@@ -97,12 +114,13 @@
   }
   function validateSeed(route) {
     const p=seedPlan(route), approved=new Set(p.approved), seen=new Set(), errors=[], rows=[], conditions=[], semesterSnapshots=new Map();
+    const placements=seedPlacements(route);
     for(const id of SEED_IDS) {
-      const mode=periodMode(id), term=id==='vac-2027'?'2027-0':id==='bridge-2027'?'2027-1':id==='reg-2027-II'||id==='exo-2027-II'?'2027-II':'2027-I';
+      const mode=periodMode(id), term=id==='vac-2027'?'2027-0':id==='bridge-2027'?'2027-1':id==='reg-2027-II'||id==='exo-2027-II'?'2027-II':id==='unique-closure'?(route.uniqueWindow.term||'2027-II'):'2027-I';
       if((mode==='regular'||mode==='exoneration')&&!semesterSnapshots.has(term))semesterSnapshots.set(term,new Set(approved));
       const start=new Set((mode==='regular'||mode==='exoneration')?semesterSnapshots.get(term):approved);
-      let list=SEED_COURSES[id].filter(code=>p.obligations.has(code));
-      if(id==='unique-closure' && (route.uniqueWindow.status!=='authorized'||!route.uniqueWindow.notesPosted)) conditions.push('La etapa de cursos únicos depende de autorización y publicación de notas.');
+      let list=placements[id].filter(code=>p.obligations.has(code));
+      if(id==='unique-closure' && (route.uniqueWindow.status!=='authorized'||!route.uniqueWindow.notesPosted||periodOrdinal(route.uniqueWindow.term||'2027-II')>periodOrdinal(term))) conditions.push('La etapa de cursos únicos depende de autorización y publicación de notas.');
       for(const code of list) {
         const c=codeMap().get(code); if(!c) {errors.push(`Curso ausente del catálogo: ${code}`);continue;}
         if(route.unavailableCourses.includes(code)||(route.courseAvailability[code]==='no-disponible')) errors.push(`${code} ya no está disponible en el escenario; la semilla requiere sustitución.`);
@@ -129,7 +147,7 @@
     return {valid:errors.length===0, errors, conditions, rows, electives, pending:[...p.obligations]};
   }
   function optimize(route) {
-    const seed=seedPlan(route), approved=new Set(seed.approved), obligations=new Set(seed.obligations), taken=new Set(), periods=[], notes=[];
+    const seed=seedPlan(route), placements=seedPlacements(route), approved=new Set(seed.approved), obligations=new Set(seed.obligations), taken=new Set(), periods=[], notes=[];
     // Respect actual statuses first; only the user's explicit planning assumption adds current regular courses.
     const regularCurrent=['PS-182','IS-286','IS-384','IS-380','IS-386','IS-481'];
     const currentPassed=regularCurrent.filter(code=>route.assumeCurrentRegularApproved && !seed.currentFailed.includes(code));
@@ -143,13 +161,13 @@
     const currentCreds=currentPassed.reduce((s,code)=>s+(codeMap().get(code)?.credits||0),0);
     // Seed placements are preferences. If blocked, the full pending dependency chain is reconsidered in later terms.
     const slots=[
-      {id:'vac-2027',term:'2027-0',mode:'vacation',want:SEED_COURSES['vac-2027']},
-      {id:'reg-2027-I',term:'2027-I',mode:'regular',want:SEED_COURSES['reg-2027-I']},
-      {id:'exo-2027-I',term:'2027-I',mode:'exoneration',want:SEED_COURSES['exo-2027-I']},
-      {id:'bridge-2027',term:'2027-1',mode:'vacation',want:SEED_COURSES['bridge-2027']},
-      {id:'reg-2027-II',term:'2027-II',mode:'regular',want:SEED_COURSES['reg-2027-II']},
-      {id:'exo-2027-II',term:'2027-II',mode:'exoneration',want:SEED_COURSES['exo-2027-II']},
-      {id:'unique-closure',term:'2027-II',mode:'unique',want:SEED_COURSES['unique-closure']}
+      {id:'vac-2027',term:'2027-0',mode:'vacation',want:placements['vac-2027']},
+      {id:'reg-2027-I',term:'2027-I',mode:'regular',want:placements['reg-2027-I']},
+      {id:'exo-2027-I',term:'2027-I',mode:'exoneration',want:placements['exo-2027-I']},
+      {id:'bridge-2027',term:'2027-1',mode:'vacation',want:placements['bridge-2027']},
+      {id:'reg-2027-II',term:'2027-II',mode:'regular',want:placements['reg-2027-II']},
+      {id:'exo-2027-II',term:'2027-II',mode:'exoneration',want:placements['exo-2027-II']},
+      {id:'unique-closure',term:route.uniqueWindow.term||'2027-II',mode:'unique',want:placements['unique-closure']}
     ];
     // After the witness horizon, keep extending until all requirements have a valid place or the search bound is reached.
     for(let cycle=0;cycle<5;cycle++) {
@@ -166,7 +184,7 @@
       const priorRegularFailure=['PS-182','IS-286','IS-384','IS-380','IS-386','IS-481'].some(code=>['failed','withdrawn'].includes(route.results[code]?.status));
       const cap=mode==='regular'?(yearTerm==='2027-I'?(route.exoFailureAffectsInvicto||priorRegularFailure?22:26):yearTerm==='2027-II'&&previousRegularFailure?22:26):mode==='exoneration'?3:mode==='vacation'?route.vacationLimit:null;
       stage.cap=cap;
-      if(mode==='exoneration'&&route.academicIndex[yearTerm]==='ineligible') stage.notices.push('Omitida: el índice previo no supera 10.50.');
+      if(mode==='exoneration'&&route.academicIndex[priorIndexTerm(yearTerm)]==='ineligible') stage.notices.push('Omitida: el índice del semestre previo no supera 10.50.');
       const uniqueGate=mode==='unique'&&route.uniqueWindow.status==='authorized'&&route.uniqueWindow.notesPosted&&(route.uniqueWindow.term||'2027-II')<=slot.term;
       if(mode==='unique'&&start.size>=0) {
         if(slot.term<(route.uniqueWindow.term||'2027-II')) stage.notices.push(`Ventana 2027-II no disponible; primera ventana indicada: ${route.uniqueWindow.term||'por definir'}.`);
@@ -203,9 +221,9 @@
       stage.courses=selected.map(code=>({code,course:codeMap().get(code),availability:route.courseAvailability[code]||'habitual',conditional:route.courseAvailability[code]==='apertura-por-gestionar'||route.courseAvailability[code]==='pendiente-verificar'||(mode==='exoneration'&&route.academicIndex[priorIndexTerm(yearTerm)]==='unknown')||code==='IS-589',preference:route.modalityPreferences[code]||null}));
       stage.credits=credits(selected);
       if(mode==='regular'&&yearTerm==='2027-I'&&!route.exoFailureAffectsInvicto) stage.notices.push('Tope 26 supuesto: validar invicto del último semestre estudiado.');
-      if(mode==='exoneration'&&route.academicIndex[yearTerm]==='unknown'&&selected.length) stage.notices.push('Condicionada a índice académico >10.50 y convocatoria; la fórmula/nota institucional no está verificada.');
+      if(mode==='exoneration'&&route.academicIndex[priorIndexTerm(yearTerm)]==='unknown'&&selected.length) stage.notices.push(`Condicionada a índice académico >10.50 del semestre ${priorIndexTerm(yearTerm)} y convocatoria; la fórmula/nota institucional no está verificada.`);
       if(mode==='vacation'&&selected.length) stage.notices.push(`${selected.length}/${route.vacationLimit} cursos; apertura vacacional por gestionar.`);
-      if(mode==='unique'&&selected.length) stage.notices.push('Ventana y registro de notas deben confirmarse; no se fija fecha calendario.');
+      if(mode==='unique'&&selected.length) stage.notices.push('Supuesto de simulación: autorización de ventana y registro de notas; confirmar fechas con el calendario oficial.');
       if(selected.includes('IS-589')) stage.notices.push('IS-589 cumple el umbral histórico citado de 160 créditos en esta proyección; requisito aún pendiente de cotejo oficial.');
       if(selected.length || stage.notices.length || stage.prospective?.length) {
         periods.push(stage);
@@ -237,7 +255,7 @@
       search:{kind:'bounded-heuristic',label:'Búsqueda heurística acotada',horizon:'2030-I',doesNotProveImpossible:true},
       goal:{semester:completion?.term||'Por determinar',condition:allScheduled?'Sujeto a aprobaciones, ofertas, índice, ventanas y registro de notas':`Ubicación parcial hasta ${completion?.term||'un periodo por determinar'}; el resultado no prueba imposibilidad.`},
       exoIndexGate:route.academicIndex,
-      notes:[...notes,...(route.academicIndex['2027-I']==='unknown'?['Exoneraciones 2027-I condicionadas al índice 2026-II >10.50.']:[]),...(route.academicIndex['2027-II']==='unknown'?['Exoneraciones 2027-II condicionadas al índice 2027-I >10.50.']:[]),...(failedExo?['Hay un examen de exoneración desaprobado; no se ofrece una segunda exoneración ordinaria del mismo curso.']:[])],
+      notes:[...notes,...(route.academicIndex['2026-II']==='unknown'?['Exoneraciones 2027-I condicionadas al índice 2026-II >10.50.']:[]),...(route.academicIndex['2026-II']==='ineligible'?['No se habilitan exoneraciones 2027-I: índice previo no elegible.']:[]),...(route.academicIndex['2027-I']==='unknown'?['Exoneraciones 2027-II condicionadas al índice 2027-I >10.50.']:[]),...(route.academicIndex['2027-I']==='ineligible'?['No se habilitan exoneraciones 2027-II: índice previo no elegible.']:[]),...(failedExo?['Hay un examen de exoneración desaprobado; no se ofrece una segunda exoneración ordinaria del mismo curso.']:[])],
       assumptions:{currentRegular:route.assumeCurrentRegularApproved?'Cursada 2026-II proyectada aprobada por solicitud; aún no es acta.':'Cursada 2026-II no se cuenta como aprobada.', invicto:route.exoFailureAffectsInvicto?'Supuesto conservador: 22 créditos en 2027-I.':'Supuesto editable: hasta 26 si regular 2026-II termina invicto.',bi181:route.results['BI-181']?.status==='assumed-approved'?'BI-181 asumido aprobado, no confirmado.':null}
     };
   }
@@ -252,5 +270,5 @@
     const totalElectiveCredits=credits(c.electiveOptions);
     return {valid:errors.length===0,errors,courses:c.courses.length,rawCredits:credits(codes),electiveOptionsCredits:totalElectiveCredits,requiredTotal:c.expectedAcademicTotal,excluded:c.excluded};
   }
-  root.AcademicRouteEngine={defaultState,optimize,validateCatalog,validateSeed};
+  root.AcademicRouteEngine={defaultState,recommendedScenario,optimize,validateCatalog,validateSeed};
 })();

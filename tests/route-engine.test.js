@@ -34,6 +34,27 @@ test('semilla mantiene los créditos por etapa y todas las materias electivas re
   assert.deepEqual(period(witnessResult,'unique-closure').courses.map(item=>item.code).sort(), ['IS-580','IS-585','LE-182']);
 });
 
+test('la ruta propuesta calcula una secuencia rápida separada con tres últimos cursos únicos', () => {
+  const proposed=engine.optimize(engine.recommendedScenario());
+  assert.equal(proposed.allScheduled,true);
+  assert.equal(proposed.projectedTotal,211);
+  assert.equal(proposed.goal.semester,'2028-I');
+  assert.equal(proposed.missing.length,0);
+  assert.deepEqual(['vac-2027','reg-2027-I','exo-2027-I','bridge-2027','reg-2027-II','exo-2027-II'].map(id=>period(proposed,id).credits),[8,22,10,6,26,12]);
+  assert.ok(period(proposed,'reg-2027-II').courses.some(item=>item.code==='LE-182'));
+  assert.ok(!period(proposed,'reg-2027-II').courses.some(item=>item.code==='IS-385'));
+  assert.deepEqual(period(proposed,'unique-closure').courses.map(item=>item.code).sort(),['IS-385','IS-580','IS-585']);
+  assert.equal(period(proposed,'unique-closure').term,'2028-I');
+  assert.ok(proposed.notes.some(note=>note.includes('2026-II >10.50')));
+  assert.ok(period(proposed,'exo-2027-I').courses.every(item=>item.conditional));
+});
+
+test('el índice para exonerar en 2027-II se toma del semestre previo 2027-I', () => {
+  const route={...engine.recommendedScenario(),academicIndex:{...engine.recommendedScenario().academicIndex,'2027-I':'ineligible'}};
+  const result=engine.optimize(route);
+  assert.ok(!period(result,'exo-2027-II').courses.some(item=>item.code==='IS-583'));
+});
+
 test('sin confirmación legal de LE-182 no se asigna ningún crédito a cursos únicos', () => {
   const blocked = engine.optimize(base);
   assert.equal(period(blocked,'unique-closure').credits, 0);
@@ -49,7 +70,7 @@ test('sin confirmación legal de LE-182 no se asigna ningún crédito a cursos �
 
 test('índice previo no apto quita exoneraciones y las reubica en otras modalidades', () => {
   const result = engine.optimize({...base, academicIndex:{...base.academicIndex,'2026-II':'ineligible'}});
-  assert.equal(period(result,'exo-2027-I'), undefined);
+  assert.ok(!period(result,'exo-2027-I').courses.length);
   assert.ok(result.periods.some(p=>p.mode!=='exoneration'&&p.courses.some(c=>c.code==='FI-181')));
   assert.equal(result.projectedAfterCurrent, 116);
 });
