@@ -4,11 +4,11 @@
   const STORAGE_KEY = 'rumbo:encrypted-vault:v1';
   const TRUST_KEY = 'rumbo:trusted-browser';
   const DEVICE_KEY = 'rumbo:device-key';
-  const ACCESS_PIN = '[PIN eliminado]';
   const PBKDF2_ITERATIONS = 160000;
   const MIN_PASS_GRADE = 10.5;
   const WEIGHT_SCHEMA_VERSION = 2;
   const FINAL_ACTIVITY_VERSION = 1;
+  const ROUTE_SCHEMA_VERSION = 1;
   const SEMESTER = { start: '2026-08-31', end: '2026-12-23', weeks: 17 };
 
   const COURSES = [
@@ -16,7 +16,7 @@
     { id: 'is380', code: 'IS-380', name: 'Sistemas operativos', room: 'H-203', teacher: 'Jose Elías Yauri Vidalón', section: 'A', credits: 4, color: '#a3e635', hours: 5, source: 'Ponderaciones registradas en SIIGE para 2026-II', provisional: false, weights: [{ name: '1er examen', weight: 25 }, { name: '2do examen', weight: 25 }, { name: 'Promedio de prácticas en el salón', weight: 20 }, { name: 'Proyecto final del curso', weight: 10 }, { name: 'Promedio de laboratorio', weight: 20 }] },
     { id: 'is384', code: 'IS-384', name: 'Sistemas digitales y arquitectura de computadores', room: 'H-203', teacher: 'Mg. Lezama CHRISTIAN LEZAMA CUELLAR', section: 'B', credits: 4, color: '#f59e0b', hours: 6, source: 'Ponderaciones registradas en SIIGE para 2026-II', provisional: false, weights: [{ name: 'Examen parcial (EP)', weight: 20 }, { name: 'Examen final (EF)', weight: 30 }, { name: 'Promedio de prácticas (PP)', weight: 20 }, { name: 'Promedio de laboratorio (PL)', weight: 15 }, { name: 'Trabajos académicos (TA)', weight: 15 }] },
     { id: 'is386', code: 'IS-386', name: 'Innovación tecnológica, creatividad y emprendimiento', room: 'H-203', teacher: 'Dr. Manuel Lagos Barzola', section: 'B', credits: 3, color: '#fb7185', hours: 4, source: 'Ponderaciones registradas en SIIGE para 2026-II', provisional: false, weights: [{ name: '1er examen', weight: 20 }, { name: '2do examen', weight: 20 }, { name: 'Prácticas en salón', weight: 10 }, { name: 'Proyecto final', weight: 50 }] },
-    { id: 'is481', code: 'IS-481', name: 'Metodología de la Investigación Científica', room: 'Por definir', teacher: 'Por definir', section: 'Por definir', credits: 0, color: '#38bdf8', hours: 0, source: 'Ponderaciones registradas en SIIGE para 2026-II', provisional: false, scheduleEnabled: false, weights: [{ name: '1er examen', weight: 20 }, { name: '2do examen', weight: 20 }, { name: 'Prácticas en salón', weight: 10 }, { name: 'Proyecto final', weight: 50 }] },
+    { id: 'is481', code: 'IS-481', name: 'Metodología de la Investigación Científica', room: 'Por definir', teacher: 'Por definir', section: 'Por definir', credits: 4, color: '#38bdf8', hours: 0, source: 'Catálogo curricular entregado · ponderaciones SIIGE 2026-II', provisional: false, scheduleEnabled: false, weights: [{ name: '1er examen', weight: 20 }, { name: '2do examen', weight: 20 }, { name: 'Prácticas en salón', weight: 10 }, { name: 'Proyecto final', weight: 50 }] },
     { id: 'ps182', code: 'PS-182', name: 'Psicología y desarrollo humano', room: 'H-206', teacher: 'Dra. Olga Hurtado Ambrocio', section: 'B', credits: 3, color: '#c084fc', hours: 4, source: 'Sílabo PS-182 · 2026-II', provisional: false, weights: [{ name: 'Examen parcial', weight: 33 }, { name: 'Examen final', weight: 33 }, { name: 'Trabajos prácticos', weight: 34 }] }
   ];
 
@@ -76,6 +76,8 @@
     weightOverrides: {},
     weightSchemaVersion: WEIGHT_SCHEMA_VERSION,
     finalActivityVersion: FINAL_ACTIVITY_VERSION,
+    routeSchemaVersion: ROUTE_SCHEMA_VERSION,
+    academicRoute: AcademicRouteEngine.defaultState(),
     courseSupport: {},
     tasks: FINAL_ACTIVITIES,
     books: [],
@@ -144,7 +146,11 @@
     const tasks = [...tasksById.values()];
     const books = (saved.books || []).filter((book) => !['b1', 'b2'].includes(book.id));
     const projects = (saved.projects || []).filter((project) => !['p1', 'p2'].includes(project.id));
-    return { ...base, ...saved, weightSchemaVersion: WEIGHT_SCHEMA_VERSION, finalActivityVersion: FINAL_ACTIVITY_VERSION, grades, weightOverrides: hasCurrentWeights ? (saved.weightOverrides || {}) : {}, courseSupport: saved.courseSupport || {}, tasks, books, projects };
+    const defaultRoute = base.academicRoute;
+    const storedRoute = saved.routeSchemaVersion === ROUTE_SCHEMA_VERSION && saved.academicRoute ? saved.academicRoute : {};
+    const mergeScenario = value => ({ ...clone(defaultRoute.scenario), ...(value || {}), results: { ...clone(defaultRoute.scenario.results), ...(value?.results || {}) }, academicIndex: { ...defaultRoute.scenario.academicIndex, ...(value?.academicIndex || {}) }, courseAvailability: { ...defaultRoute.scenario.courseAvailability, ...(value?.courseAvailability || {}) }, modalityPreferences: { ...(value?.modalityPreferences || {}) }, simaFuture: { ...defaultRoute.scenario.simaFuture, ...(value?.simaFuture || {}) }, uniqueWindow: { ...defaultRoute.scenario.uniqueWindow, ...(value?.uniqueWindow || {}) }, selectedElectives: Array.isArray(value?.selectedElectives) ? value.selectedElectives : [...defaultRoute.scenario.selectedElectives], unavailableCourses: Array.isArray(value?.unavailableCourses) ? value.unavailableCourses : [] });
+    const academicRoute = { schemaVersion: ROUTE_SCHEMA_VERSION, base: mergeScenario(storedRoute.base || defaultRoute.base), scenario: mergeScenario(storedRoute.scenario || defaultRoute.scenario), undo: Array.isArray(storedRoute.undo) ? storedRoute.undo.slice(-10).map(mergeScenario) : [] };
+    return { ...base, ...saved, weightSchemaVersion: WEIGHT_SCHEMA_VERSION, finalActivityVersion: FINAL_ACTIVITY_VERSION, routeSchemaVersion: ROUTE_SCHEMA_VERSION, academicRoute, grades, weightOverrides: hasCurrentWeights ? (saved.weightOverrides || {}) : {}, courseSupport: saved.courseSupport || {}, tasks, books, projects };
   }
 
   async function deriveKey(password, salt) {
@@ -236,8 +242,8 @@
   function configureAuthScreen(isReturning = false) {
     const hasLocalVault = Boolean(localStorage.getItem(STORAGE_KEY));
     $('#auth-button-label').textContent = 'Desbloquear';
-    $('#auth-copy').textContent = hasLocalVault ? 'Ingresa tu PIN de 4 dígitos para abrir tus datos. Este navegador será reconocido solo si eliges recordarlo.' : 'Ingresa tu PIN de 4 dígitos para abrir tu espacio académico.';
-    $('#auth-footnote').textContent = 'PIN de acceso · 4 dígitos · navegador reconocido';
+    $('#auth-copy').textContent = hasLocalVault ? 'Ingresa el PIN de tu bóveda local. Este navegador se reconocerá solo si eliges recordarlo.' : 'Crea un PIN de 4 dígitos para cifrar los datos de este navegador.';
+    $('#auth-footnote').textContent = hasLocalVault ? 'PIN comprobado con tu bóveda cifrada' : 'El PIN configura solo la bóveda local';
     if (isReturning) $('#access-password').placeholder = '••••';
   }
   async function handleAuth(event) {
@@ -247,7 +253,6 @@
     error.textContent = '';
     try {
       if (!/^\d{4}$/.test(password)) throw new Error('Ingresa los 4 dígitos del PIN.');
-      if (password !== ACCESS_PIN) throw new Error('PIN incorrecto.');
       const hasVault = Boolean(localStorage.getItem(STORAGE_KEY));
       if (hasVault) await importVault(password); else await createVault(password);
       if ($('#remember-device').checked) await rememberThisBrowser(); else forgetTrustedBrowser();
@@ -278,6 +283,7 @@
     if (viewName === 'plan') renderPlan();
     if (viewName === 'fechas') renderDates();
     if (viewName === 'inicio') renderSemesterOverview();
+    if (viewName === 'ruta') AcademicRouteView.render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -734,6 +740,7 @@
   }
   function setupInteractions() {
     $('#auth-form').addEventListener('submit', handleAuth);
+    AcademicRouteView.init({ get: () => state, set: next => { state = next; }, save: saveVault });
     $$('.pin-key[data-pin]').forEach((button) => button.addEventListener('click', () => {
       const input = $('#access-password');
       if (input.value.length >= 4) return;

@@ -9,8 +9,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261201-grade-calculator" />
-    <script defer src="app.js?v=20261201-grade-calculator"></script>
+    <link rel="stylesheet" href="styles.css?v=20261202-landscape" />
+    <script defer src="academic-catalog.js?v=20261202-landscape"></script>
+    <script defer src="route-engine.js?v=20261202-landscape"></script>
+    <script defer src="route-view.js?v=20261202-landscape"></script>
+    <script defer src="app.js?v=20261202-landscape"></script>
   </head>
   <body>
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -59,6 +62,7 @@
           <button class="nav-item" data-view="notas" type="button"><span class="nav-icon">◔</span>Notas</button>
           <button class="nav-item" data-view="plan" type="button"><span class="nav-icon">✓</span>Plan</button>
           <button class="nav-item" data-view="fechas" type="button"><span class="nav-icon">◷</span>Fechas</button>
+          <button class="nav-item" data-view="ruta" type="button"><span class="nav-icon">⌁</span>Ruta</button>
         </nav>
         <div class="rail-bottom">
           <div class="privacy-badge"><span class="status-dot"></span><div><strong>Privado en este equipo</strong><small>Datos locales · sin nube</small></div></div>
@@ -142,6 +146,10 @@
             <div class="timeline panel" id="course-activity-timeline"></div>
             <p class="activity-note"><strong>Por confirmar:</strong> PS-182 no tiene actividad o fecha final indicada en esta actualización. El examen final de IS-481 queda como tentativo para el 05 de diciembre.</p>
             <p class="source-note">Calendario contrastado con la Resolución de Consejo Universitario N.º 1618-2026-UNSCH-CU. Los hitos destacados muestran su cuenta regresiva o estado actual.</p>
+          </section>
+
+          <section class="view" id="view-ruta" data-view-panel="ruta" hidden>
+            <div id="route-view-content"></div>
           </section>
         </div>
       </main>
